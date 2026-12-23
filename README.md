@@ -54,17 +54,17 @@ python -B -X utf8 plugins/examples/run.py
 python -I -B -X utf8 -m unittest discover -s plugins/tests
 ```
 
-[源码与原生 ZIP](plugins/) · [WorkSwarm 安装及 Agent 调用](plugins/docs/安装与调用.md) · [验收记录](plugins/reports/验收报告.md) · [Agentic Hub 送审页](https://agentichub.openjiuwen.com/assets/4f2a899f57a0474089d58edd1c3a2acb)
+[源码与原生 ZIP](plugins/) · [WorkSwarm 安装及 Agent 调用](plugins/docs/安装与调用.md) · [验收记录](plugins/reports/验收报告.md) · [Agentic Hub 资产页](https://agentichub.openjiuwen.com/assets/4f2a899f57a0474089d58edd1c3a2acb)
 
 ## 三个独立 Skill
 
-| 目录 | 用途 | 可核对的市场版本 |
+| 目录 | 用途 | Agentic Hub 资产页 |
 |---|---|---|
-| [prediction-alignment 1.0.2](skills/prediction-alignment/) | 找出两张表中重复、缺失或冲突的 ID，检查类别映射 | [1.0.1](https://agentichub.openjiuwen.com/skills/08b2bd494daf407483a1c2ca86acd57d?version=1.0.1) |
-| [hidden-regression 1.0.0](skills/hidden-regression/) | 找出总体改善下局部退化的交叉群体 | [1.0.0](https://agentichub.openjiuwen.com/skills/05ea9e4f7d4d42c79ffa70eaf1571e59?version=1.0.0) |
-| [benchtrust-audit 2.0.0](skills/benchtrust-audit/) | 独立复算分类指标，按用途追溯文书与底表 | 见目录内示例与自测 |
+| [prediction-alignment 1.0.2](skills/prediction-alignment/) | 找出两张表中重复、缺失或冲突的 ID，检查类别映射 | [预测样本对齐](https://agentichub.openjiuwen.com/skills/08b2bd494daf407483a1c2ca86acd57d?version=1.0.2) |
+| [hidden-regression 1.0.0](skills/hidden-regression/) | 找出总体改善下局部退化的交叉群体 | [隐藏退化群体发现](https://agentichub.openjiuwen.com/skills/05ea9e4f7d4d42c79ffa70eaf1571e59?version=1.0.0) |
+| [benchtrust-audit 2.0.0](skills/benchtrust-audit/) | 独立复算分类指标，按用途追溯文书与底表 | [实验可信度审计](https://agentichub.openjiuwen.com/skills/4d138d468b054e9bac95a0f7ab3e042d?version=2.0.0) |
 
-三个目录均可独立使用。可将含 `SKILL.md` 的整个目录导入 WorkSwarm，也可按各自的 README 在本机运行。
+三个目录均可独立使用。表中版本对应本仓库源码。若社区页面无法打开，可直接使用第一列的源码。可将含 `SKILL.md` 的整个目录导入 WorkSwarm，也可按各自的 README 在本机运行。
 
 ## 离线验证
 

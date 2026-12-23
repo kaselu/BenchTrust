@@ -21,7 +21,7 @@ python -B -X utf8 benchtrust-evidence-guard/guard.py evaluate_claim examples/02_
 
 - [原生安装包](dist/benchtrust-evidence-guard-1.0.0.zip) 与 [插件源码](benchtrust-evidence-guard/) 逐文件一致。完整 ZIP 的 SHA-256 为 `09d1c2b7b64374627c7edf99d027bbc7e5f797d4aaeb66d913cce89377f4fbd6`。
 - [安装与调用](docs/安装与调用.md)涵盖 WorkSwarm 隔离安装、`DeepAgent.load_plugin` 和标准输入。[六项工具的协议与错误码](benchtrust-evidence-guard/PROTOCOL.md)说明各项参数、状态和处理建议。
-- [Agentic Hub](https://agentichub.openjiuwen.com/assets/4f2a899f57a0474089d58edd1c3a2acb) 于 2026 年 12 月 23 日接收 1.0.0，送审时显示审核中。审核期间可直接从本仓库下载。
+- [Agentic Hub](https://agentichub.openjiuwen.com/assets/4f2a899f57a0474089d58edd1c3a2acb) 于 2026 年 12 月 23 日接收 1.0.0。本仓库提供同一份原生 ZIP。
 
 ## 核验范围
 
