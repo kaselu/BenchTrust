@@ -1,0 +1,192 @@
+[
+  {
+    "revision": "B39",
+    "case": "P01",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 75,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "5744dc2e95068d32db34b6e8bcc815de7bb069a888d6ffd3a7d5cff4f12437ca"
+  },
+  {
+    "revision": "B39",
+    "case": "P02",
+    "expected": "review",
+    "actual": "review",
+    "counts": null,
+    "issues": [
+      {
+        "code": "INCOMPLETE",
+        "location": ""
+      }
+    ],
+    "verification_id": "bac3c0076ac30af0e530ed6eccb52327847ee760be78b16784f67fc6671afdef"
+  },
+  {
+    "revision": "B39",
+    "case": "P03",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 92,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "192b992ecf2878a00625ff35ac23fb5ed5dcb3d973fc071d21e5171418fa5321"
+  },
+  {
+    "revision": "B39",
+    "case": "P04",
+    "expected": "review",
+    "actual": "review",
+    "counts": null,
+    "issues": [
+      {
+        "code": "INCOMPLETE",
+        "location": ""
+      }
+    ],
+    "verification_id": "809092ed194ec72e894b30b8d4da1c5f3f6e72a9233ec5b4cca1146823ecd654"
+  },
+  {
+    "revision": "B39",
+    "case": "P05",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 71,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "f83153582a4c41e6255208fcb70bef2e61cc6d12223ec273871d97095981518e"
+  },
+  {
+    "revision": "B39",
+    "case": "X01",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 71,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "16e09909d25a50c531c51f22136f7e416c3a52279e3258a0b435e1348c5d2e13"
+  },
+  {
+    "revision": "B39",
+    "case": "X02",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 56,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "51650184fe492248b762b033e43e9afdcc3c410a9832b7314ff208f34519da63"
+  },
+  {
+    "revision": "B39",
+    "case": "X03",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 86,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "26b8c2e10a7f9fc4508a5c37397f80cf7b7ed26574f013f9bdba999dbd60bbd0"
+  },
+  {
+    "revision": "B39",
+    "case": "X05",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 58,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "6610b86cda713ba77d581343f24e0dfed1b4ac06c0e28ddf0b317f3b02752a31"
+  },
+  {
+    "revision": "B39",
+    "case": "X06",
+    "expected": "review",
+    "actual": "review",
+    "counts": null,
+    "issues": [
+      {
+        "code": "INCOMPLETE",
+        "location": ""
+      }
+    ],
+    "verification_id": "2586bdf50a40306a197c3936c2d626b8972d329420303618498af636c2d86d07"
+  },
+  {
+    "revision": "B39",
+    "case": "X08",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 80,
+      "n": 100
+    },
+    "issues": [],
+    "verification_id": "792702e6221909e1abaf357f85753ccda4e6259dbd12ef7d90c1d4dae9ce5c9d"
+  },
+  {
+    "revision": "B39",
+    "case": "X13",
+    "expected": "review",
+    "actual": "review",
+    "counts": null,
+    "issues": [
+      {
+        "code": "INCOMPLETE",
+        "location": ""
+      }
+    ],
+    "verification_id": "5e4f08c499a3d7cad1564bbf6f6ae232409f7bc01b59737f2c3c6d52e633c233"
+  },
+  {
+    "revision": "B39.1",
+    "case": "浮岛",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 16,
+      "n": 20
+    },
+    "issues": [],
+    "verification_id": "d4fed8e44f1d510cbdec21b407ee8cd7b4329db79f577feef5527074370d914e"
+  },
+  {
+    "revision": "B39.1",
+    "case": "云海",
+    "expected": "pass",
+    "actual": "pass",
+    "counts": {
+      "correct": 13,
+      "n": 20
+    },
+    "issues": [],
+    "verification_id": "038d805d60567b3d441f8faaa0b0fd5b3d6cab36b06140d1eba77c7d59424788"
+  },
+  {
+    "revision": "B39.1",
+    "case": "否定",
+    "expected": "review",
+    "actual": "review",
+    "counts": null,
+    "issues": [
+      {
+        "code": "INCOMPLETE",
+        "location": ""
+      }
+    ],
+    "verification_id": "247533bdb64ac9283bd20e47c216fb1e2a2a7cd47e837f041f39a89ad7ce6931"
+  }
+]

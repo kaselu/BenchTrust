@@ -1,0 +1,103 @@
+{
+  "python": "3.11.9",
+  "openjiuwen": "0.1.22",
+  "workswarm": "0.2.10",
+  "model_api_calls": 0,
+  "published": false,
+  "official_validation": [
+    "---- L0 规范与质量（不影响加载，影响成品） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    "---- L1 静态校验（加载阻塞项） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    "---- L2 热加载（真实 harness 加载链） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    "benchtrust-evidence-guard: PASS",
+    "RESULT: PASS   全部插件包通过三层校验"
+  ],
+  "zip_sha256": "09d1c2b7b64374627c7edf99d027bbc7e5f797d4aaeb66d913cce89377f4fbd6",
+  "zip_bytes": 55592,
+  "reproducible": true,
+  "members": [
+    "benchtrust-evidence-guard/avatars/avatar.png",
+    "benchtrust-evidence-guard/guard.py",
+    "benchtrust-evidence-guard/manifest.json",
+    "benchtrust-evidence-guard/PROTOCOL.md",
+    "benchtrust-evidence-guard/README.md",
+    "benchtrust-evidence-guard/tools/check_consistency_tool.py",
+    "benchtrust-evidence-guard/tools/compare_reports_tool.py",
+    "benchtrust-evidence-guard/tools/decisions.py",
+    "benchtrust-evidence-guard/tools/engine.py",
+    "benchtrust-evidence-guard/tools/evaluate_claim_tool.py",
+    "benchtrust-evidence-guard/tools/history.py",
+    "benchtrust-evidence-guard/tools/metrics.py",
+    "benchtrust-evidence-guard/tools/recalculate_metrics_tool.py",
+    "benchtrust-evidence-guard/tools/safety.py",
+    "benchtrust-evidence-guard/tools/verify_evidence_tool.py",
+    "benchtrust-evidence-guard/tools/verify_report_tool.py"
+  ],
+  "hub": {
+    "name": "benchtrust-evidence-guard",
+    "version": "1.0.0",
+    "plugin_type": "agent-plugin",
+    "icon_bytes": 26024,
+    "offline_validation": "pass",
+    "uploaded": false
+  },
+  "unit_tests": 97,
+  "standalone": {
+    "venv_pip": false,
+    "package_matches_source": true,
+    "cli_wrong_accuracy": "blocked"
+  },
+  "workswarm_validation": [
+    "---- L0 规范与质量（不影响加载，影响成品） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    "---- L1 静态校验（加载阻塞项） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    "---- L2 热加载（真实 harness 加载链） ----",
+    "PASS  0 error(s), 0 warning(s)",
+    ". 已绑定 6 项：tool=6",
+    "RESULT: PASS   L0=0错误  L1=0错误  L2=0错误",
+    "installed:   True  source: local"
+  ],
+  "agent": {
+    "host": "DeepAgent.invoke",
+    "model": "scripted_offline",
+    "real_model_calls": 0,
+    "direct_and_stream_equal": 6,
+    "model_turns": 2,
+    "tools": [
+      [
+        "verify_evidence",
+        "pass",
+        "checked"
+      ],
+      [
+        "recalculate_metrics",
+        "pass",
+        "checked"
+      ],
+      [
+        "verify_report",
+        "fail",
+        "block"
+      ],
+      [
+        "check_consistency",
+        "fail",
+        "block"
+      ],
+      [
+        "compare_reports",
+        "pass",
+        "checked"
+      ],
+      [
+        "evaluate_claim",
+        "fail",
+        "block"
+      ]
+    ],
+    "unloaded": 6
+  }
+}

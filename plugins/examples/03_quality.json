@@ -1,0 +1,9 @@
+{
+  "claim": {"source":"lot","metric":"percentage","value":98,"scope":"customer"},
+  "evidence": [
+    {"id":"lot","scope":"customer","data":{"part":196,"total":200}},
+    {"id":"qa","scope":"customer","fields":{"batch":"Q-17","approved":false}}
+  ],
+  "refs":[{"id":"qa","fields":{"batch":"Q-17"}}],
+  "conditions":[{"id":"qa","field":"approved","op":"eq","value":true}]
+}

@@ -1,0 +1,671 @@
+{
+  "n": 108,
+  "gold": {
+    "pass": 36,
+    "fail": 36,
+    "unknown": 24,
+    "review": 12
+  },
+  "actual": {
+    "pass": 36,
+    "fail": 36,
+    "unknown": 24,
+    "review": 12
+  },
+  "false_release": 0,
+  "false_reject": 0,
+  "abstain_on_decidable": 0,
+  "mismatches": [],
+  "rows": [
+    {
+      "id": "paired-00",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-00",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-00",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-00",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-00",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-00",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-00",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-00",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-00",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-01",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-01",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-01",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-01",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-01",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-01",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-01",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-01",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-01",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-02",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-02",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-02",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-02",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-02",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-02",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-02",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-02",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-02",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-03",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-03",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-03",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-03",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-03",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-03",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-03",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-03",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-03",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-04",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-04",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-04",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-04",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-04",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-04",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-04",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-04",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-04",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-05",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-05",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-05",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-05",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-05",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-05",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-05",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-05",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-05",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-06",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-06",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-06",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-06",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-06",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-06",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-06",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-06",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-06",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-07",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-07",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-07",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-07",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-07",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-07",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-07",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-07",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-07",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-08",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-08",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-08",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-08",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-08",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-08",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-08",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-08",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-08",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-09",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-09",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-09",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-09",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-09",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-09",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-09",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-09",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-09",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-10",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-10",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-10",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-10",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-10",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-10",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-10",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-10",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-10",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "paired-11",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "inflated-11",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "points-11",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "relative-as-points-11",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "production-11",
+      "gold": "pass",
+      "status": "pass",
+      "code": null
+    },
+    {
+      "id": "wrong-unit-11",
+      "gold": "fail",
+      "status": "fail",
+      "code": "METRIC_MISMATCH"
+    },
+    {
+      "id": "no-baseline-11",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "missing-source-11",
+      "gold": "unknown",
+      "status": "unknown",
+      "code": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "invalid-type-11",
+      "gold": "review",
+      "status": "review",
+      "code": "INVALID_INPUT"
+    }
+  ],
+  "seed": 20261223,
+  "input_sha256": "df0a0e056eb75bd16a387443bad5457e9cbe34ecdc9635f16849f7a656ad7cd0"
+}

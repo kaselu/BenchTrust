@@ -1,0 +1,4 @@
+模型评估 fail METRIC_MISMATCH → pass {'accuracy': 0.75, 'macro_f1': 0.7333333333333333, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}
+业务周报 fail METRIC_MISMATCH → pass {'delta': 0.16, 'relative_percent': 25.0, 'percentage_points': 16.0}
+质量验收 fail CONDITION_UNMET → pass {'ratio': 0.98, 'percentage': 98.0}
+科研复核 unknown MISSING_EVIDENCE → pass {'ratio': 0.625, 'percentage': 62.5}

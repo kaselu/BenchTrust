@@ -1,0 +1,8 @@
+[
+  {"operation":"verify_evidence","expected":"pass","input":{"evidence":[{"id":"i","fields":{"lot":"L1"}}],"refs":[{"id":"i","fields":{"lot":"L1"}}]}},
+  {"operation":"recalculate_metrics","expected":"pass","input":{"data":{"part":3,"total":4},"expected":{"percentage":75}}},
+  {"operation":"verify_report","expected":"fail","input":{"project":{"id":"west","data":{"part":3,"total":4}},"report":{"project_id":"east","metrics":{"percentage":75},"source_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}},
+  {"operation":"check_consistency","expected":"fail","input":{"evidence":[{"id":"one","fields":{"n":20}},{"id":"two","fields":{"n":21}}]}},
+  {"operation":"compare_reports","expected":"pass","input":{"before":{"project_id":"P","metrics":{"ratio":0.5},"source_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"after":{"project_id":"P","metrics":{"ratio":0.7},"source_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}},
+  {"operation":"evaluate_claim","expected":"fail","input":{"claim":{"metric":"percentage_points","value":25,"source":"sales"},"evidence":[{"id":"sales","data":{"before":0.64,"after":0.80}}]}}
+]

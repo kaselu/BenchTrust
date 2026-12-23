@@ -1,0 +1,7 @@
+{
+  "claim": {"source":"trial","metric":"ratio","value":0.625,"scope":"replication"},
+  "evidence": [
+    {"id":"trial","scope":"replication","data":{"part":15,"total":24}}
+  ],
+  "conditions":[{"id":"protocol","field":"registered","op":"eq","value":true}]
+}

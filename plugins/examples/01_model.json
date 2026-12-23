@@ -1,0 +1,8 @@
+{
+  "claim": {"metric":"accuracy","value":0.95,"source":"test"},
+  "evidence": [{"id":"test","data":{
+    "truth":[{"id":"A","label":1},{"id":"B","label":1},{"id":"C","label":0},{"id":"D","label":0}],
+    "predictions":[{"id":"D","prediction":0},{"id":"B","prediction":0},{"id":"A","prediction":1},{"id":"C","prediction":0}],
+    "positive":1
+  }}]
+}

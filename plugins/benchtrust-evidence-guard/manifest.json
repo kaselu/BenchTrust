@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "benchtrust-evidence-guard",
+  "name": "AI 可信证据核验插件",
+  "description": "对照原始数据复算指标、核查报告引用与交付条件，为智能体提供可追溯的本地核验结果。",
+  "display_name": {
+    "zh": "AI 可信证据核验插件",
+    "en": "BenchTrust Evidence Guard"
+  },
+  "display_description": {
+    "zh": "对照原始数据复算指标、核查报告引用与交付条件，为智能体提供可追溯的本地核验结果。",
+    "en": "Recompute metrics, check evidence and review structured claims before release, offline."
+  },
+  "category": "Engineering",
+  "source": "local",
+  "avatar": "avatars/avatar.png",
+  "default_init_input": {
+    "zh": "请复算从 64% 到 80% 的变化，检查「提升 25 个百分点」能否交付。",
+    "en": "Check whether a change from 64% to 80% is a gain of 25 percentage points."
+  },
+  "tags": [
+    {
+      "zh": "证据核验",
+      "en": "Evidence"
+    },
+    {
+      "zh": "指标复算",
+      "en": "Metrics"
+    },
+    {
+      "zh": "报告审计",
+      "en": "Report audit"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "请复算从 64% 到 80% 的变化，检查「提升 25 个百分点」能否交付。",
+      "en": "Check whether a change from 64% to 80% is a gain of 25 percentage points."
+    },
+    {
+      "zh": "请按样本编号对齐真值和预测，核对报告里的准确率与宏 F1。",
+      "en": "Align truth and predictions by ID and verify accuracy and macro F1."
+    },
+    {
+      "zh": "请核对两份验收记录的批次和签批范围，缺证时列出补件建议。",
+      "en": "Check lot and approval scope across two acceptance records and flag missing evidence."
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/verify_evidence_tool.py",
+      "class": "VerifyEvidenceTool",
+      "display_name": {
+        "zh": "证据核查",
+        "en": "Verify evidence"
+      },
+      "display_description": {
+        "zh": "核对引用、结构化字段和文件 SHA-256，不能证明事实真实。",
+        "en": "Check cited fields or file digests against independent references."
+      }
+    },
+    {
+      "file": "tools/recalculate_metrics_tool.py",
+      "class": "RecalculateMetricsTool",
+      "display_name": {
+        "zh": "指标复算",
+        "en": "Recalculate metrics"
+      },
+      "display_description": {
+        "zh": "独立复算准确率、精确率、召回率、F1、宏 F1、比例及增幅。",
+        "en": "Use truth/predictions rows with id and label/prediction, or part/total or before/after."
+      }
+    },
+    {
+      "file": "tools/verify_report_tool.py",
+      "class": "VerifyReportTool",
+      "display_name": {
+        "zh": "报告核验",
+        "en": "Verify a report"
+      },
+      "display_description": {
+        "zh": "对照独立工程核验通用报告或 BenchTrust B39 及 B39.1 原始报告。",
+        "en": "Check project id, source_sha256 and metrics, or a B39 report with an archive."
+      }
+    },
+    {
+      "file": "tools/check_consistency_tool.py",
+      "class": "CheckConsistencyTool",
+      "display_name": {
+        "zh": "范围与条件",
+        "en": "Check consistency"
+      },
+      "display_description": {
+        "zh": "检查同口径的字段冲突、适用范围和交付门槛。",
+        "en": "Check agreement and conditions. Operators are eq, ge, le, gt and lt."
+      }
+    },
+    {
+      "file": "tools/compare_reports_tool.py",
+      "class": "CompareReportsTool",
+      "display_name": {
+        "zh": "差异追踪",
+        "en": "Compare reports"
+      },
+      "display_description": {
+        "zh": "比较两份核验回执或同类报告的来源、指标与结论。仅说明差异。",
+        "en": "Supply before and after as complete receipts, generic reports or B39 reports."
+      }
+    },
+    {
+      "file": "tools/evaluate_claim_tool.py",
+      "class": "EvaluateClaimTool",
+      "display_name": {
+        "zh": "交付前检查",
+        "en": "Evaluate a claim"
+      },
+      "display_description": {
+        "zh": "将结构化数值结论绑定到指定证据并复算。非 pass 时停止交付。",
+        "en": "Bind the metric to source evidence before release. Optional scope, refs and conditions."
+      }
+    }
+  ]
+}

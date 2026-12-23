@@ -2,6 +2,8 @@
 
 **Astra 团队 · B39.1**　一个分类实验有多次运行，哪个分数可以用于验收？BenchTrust 先查文书，再取对应的预测表与真值表复算。相同的签批目录中，西岸案例 X01 应采用 R3 的 71/100，换到东岸的 P01 则应采用 R2 的 75/100。缺少关键回执时，系统会保留证据缺口。
 
+本仓库提供 B39.1 工作台、[三个独立 Skill](skills/) 和 [Evidence Guard 原生 Agent 插件](plugins/)。[原始 B39.1 快照](https://github.com/kaselu/BenchTrust/tree/8ea0f3754f847e18e328bc833651b987a7c03da2)可用于复核参赛主程序。
+
 ## 运行本机工作台
 
 完整下载或克隆这个仓库。需要 Python 3.11–3.13，默认示例无需安装第三方包或提供 API Key。在仓库根目录执行以下命令。
@@ -41,6 +43,19 @@ py -3.11 -m venv .\BenchTrust\.venv
 
 自备 ZIP 需有唯一的 `*.btindex.json`，登记文书、运行和底表。可从工作台下载 X01 查看示例。压缩包上限 20 MiB，展开上限 50 MiB，最多 120 项。建议先用 CSV 和纯文本。
 
+## BenchTrust Evidence Guard 1.0.0
+
+给已有 Agent 增加交付前核验能力。插件接收结构化结论与原始数据，复算分类指标、百分比与相对增幅，检查证据引用、报告版本及适用条件。核心计算无需 API Key。
+
+例如周报把从 64% 到 80% 的变化写成“提升 25 个百分点”，插件会指出实际差值为 16 个百分点，相对增幅为 25%。在仓库根目录执行以下命令，查看四组案例的原始回执与更正结果。
+
+```sh
+python -B -X utf8 plugins/examples/run.py
+python -I -B -X utf8 -m unittest discover -s plugins/tests
+```
+
+[源码与原生 ZIP](plugins/) · [WorkSwarm 安装及 Agent 调用](plugins/docs/安装与调用.md) · [验收记录](plugins/reports/验收报告.md) · [Agentic Hub 送审页](https://agentichub.openjiuwen.com/assets/4f2a899f57a0474089d58edd1c3a2acb)
+
 ## 三个独立 Skill
 
 | 目录 | 用途 | 可核对的市场版本 |
@@ -53,7 +68,7 @@ py -3.11 -m venv .\BenchTrust\.venv
 
 ## 离线验证
 
-在根目录分别运行以下命令。发行版包含 6 项工作台回归测试和 27 项独立技能测试。
+在根目录分别运行以下命令。工作台有 6 项发行回归测试，三个技能合计 27 项自测。插件的 97 项测试可用上方命令单独运行。
 
 ```sh
 python -B -X utf8 skills/prediction-alignment/check.py
