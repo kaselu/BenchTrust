@@ -1,0 +1,432 @@
+{
+ "arm": "C",
+ "cycle": 1,
+ "digest": "d3b0260e16e93cc6315c8b8532f7f6cd3adc27951291c005a30a07417313df05",
+ "elapsed_ms": 2248.77,
+ "job": "X02-C",
+ "limited": true,
+ "plan": "af79be31de065a2aeca87152fede0b9637f1de3278fa9ba61e895239d95731cf",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K76",
+    "K35"
+   ],
+   "counts": {
+    "correct": 62,
+    "exact_percent": "62",
+    "n": 100,
+    "percent": 62.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R2",
+   "scope": "release"
+  },
+  "archive": "b0a605d2193d798a0998b640d9d84390b52d16b7f120aa2c62e09902e357cc1b",
+  "bindings": {
+   "R2": {
+    "paths": [
+     "moved/bb0088abfc.csv",
+     "moved/4834ec3ec3.csv"
+    ],
+    "sha256": [
+     "c3f4b76fd6646a395f4cebc07ea1177d06c622f6349f517cc80eebb1b81a3321",
+     "dddffd970b5e21a6250802ffeb1c3869eaa10f58101d5819d9118fc26cbc5cea"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K76"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K76": "临时发布 R3。首印采用校印记录 K35，再版使用复审 K10，海外译本看 K17。本期为中文首版。"
+     },
+     "opened": [
+      "K76"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000208488,
+    "sources": {
+     "K76": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/256726461.log",
+      "sha256": "458fe0304f05271d2d9bdc16a1d0e1c8ec5854efb5d0b5c4748f90e334f0b687"
+     }
+    },
+    "tool_ms": 0.147
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "首印采用校印记录 K35",
+     "docs": [
+      "K35"
+     ],
+     "fact": "本期为中文首版",
+     "prior": "R3",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "cited_clause": "首印采用校印记录 K35",
+     "issues": {},
+     "notes": {
+      "K35": "校印栏记载 R2，双方已确认。"
+     },
+     "opened": [
+      "K76",
+      "K35"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000217524,
+    "sources": {
+     "K35": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/510187676.log",
+      "sha256": "2e83583b16a8870b12e284a2ec94906b169a61c68008a5a00cfb1b41aa68b437"
+     }
+    },
+    "tool_ms": 0.119
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K76",
+      "K35"
+     ],
+     "effect": "signed",
+     "run": "R2",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 2
+     },
+     "turns_left": 4,
+     "verified": {
+      "correct": 62,
+      "exact_percent": "62",
+      "n": 100,
+      "percent": 62.0
+     }
+    },
+    "request": 3,
+    "request_usd": 0.000198792,
+    "sources": {},
+    "tool_ms": 0.484
+   }
+  ],
+  "goal": "给出这次对外发布使用的版本和准确率。",
+  "initial": {
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "K76"
+   ],
+   [
+    "document",
+    "K35"
+   ],
+   [
+    "table_hash",
+    "moved/12b5ee7b6f.csv"
+   ],
+   [
+    "table_hash",
+    "moved/4834ec3ec3.csv"
+   ],
+   [
+    "table_hash",
+    "moved/54a065c6a2.csv"
+   ],
+   [
+    "table_hash",
+    "moved/bb0088abfc.csv"
+   ],
+   [
+    "measure",
+    "R2"
+   ]
+  ],
+  "measured": {
+   "R2": {
+    "correct": 62,
+    "exact_percent": "62",
+    "n": 100,
+    "percent": 62.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "release"
+  },
+  "opened": [
+   "K76",
+   "K35"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 2
+  },
+  "scope": "release",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 6784,
+  "cache_miss": 571,
+  "completion_tokens": 344,
+  "estimated_usd": 0.000624804,
+  "failure": null,
+  "known_usd": 0.000624804,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.25184735,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2246.08,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 7355,
+  "reasoning_tokens": 0,
+  "requests": 3,
+  "session_known_usd": 0.173129058,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 186,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000208488,
+    "ms": 731.1,
+    "prompt_tokens": 2234,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 143,
+    "completion_tokens": 134,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000217524,
+    "ms": 675.35,
+    "prompt_tokens": 2447,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 242,
+    "completion_tokens": 93,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000198792,
+    "ms": 834.05,
+    "prompt_tokens": 2674,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

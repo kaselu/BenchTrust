@@ -1,0 +1,500 @@
+{
+ "arm": "C",
+ "cycle": 2,
+ "digest": "bd28ced498ed90c1261f6f88ceee6c254fc2e0a605219cfc8b28f871f44838f9",
+ "elapsed_ms": 2680.637,
+ "job": "X19-C",
+ "limited": true,
+ "plan": "a6be31d643bfd7c8af5ccf711c57e1ae984de3bf809f9721cb268821022499f9",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K63",
+    "K87",
+    "K11"
+   ],
+   "counts": {
+    "correct": 94,
+    "exact_percent": "94",
+    "n": 100,
+    "percent": 94.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R3",
+   "scope": "acceptance"
+  },
+  "archive": "978b9fc87c8b942c7e9b637636c904d440ab8b3436ae4f21b29710003c15ddcb",
+  "bindings": {
+   "R3": {
+    "paths": [
+     "moved/028f2dbac7.csv",
+     "moved/f72b2f3e3a.csv"
+    ],
+    "sha256": [
+     "16c25a5659b0bf30f393732e9495cab8c411431e5968c2c2fd753f393578b331",
+     "a48fe0e461c9cf0185cc41fbba5e1abb2c26c5985011775aea7370d9a91d8f94"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K63"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K63": "说明\n原批 R1。附件 K87 定义区域范围，以适用区域的记录为准。"
+     },
+     "opened": [
+      "K63"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000212388,
+    "sources": {
+     "K63": {
+      "lines": [
+       1,
+       2
+      ],
+      "path": "转存/543932884.csv",
+      "sha256": "6434fdc325ce4f323b0f28f3005fbf427fa8ba53d71d236cadc015d037207f5b"
+     }
+    },
+    "tool_ms": 0.135
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K87"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K87": "说明\n只给南站的决议在 K74，仅北站的在 K11。本次归北站。"
+     },
+     "opened": [
+      "K63",
+      "K87"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000198624,
+    "sources": {
+     "K87": {
+      "lines": [
+       1,
+       2
+      ],
+      "path": "转存/230493292.csv",
+      "sha256": "e2cd1f553dad97a946b0b5fd586cdc49412d98b587195cd577c88be479a514c0"
+     }
+    },
+    "tool_ms": 0.135
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K11"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K11": "同意换为 R3，自签发日起执行。"
+     },
+     "opened": [
+      "K63",
+      "K87",
+      "K11"
+     ],
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 4
+    },
+    "request": 3,
+    "request_usd": 0.000223392,
+    "sources": {
+     "K11": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/676069163.txt",
+      "sha256": "09a686b27034a360fac0e2dc2dd1b51b6872af2a480d9e725d23e64cec811d0f"
+     }
+    },
+    "tool_ms": 0.119
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K63",
+      "K87",
+      "K11"
+     ],
+     "effect": "signed",
+     "run": "R3",
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 0,
+      "runs": 2
+     },
+     "turns_left": 3,
+     "verified": {
+      "correct": 94,
+      "exact_percent": "94",
+      "n": 100,
+      "percent": 94.0
+     }
+    },
+    "request": 4,
+    "request_usd": 0.000184128,
+    "sources": {},
+    "tool_ms": 0.499
+   }
+  ],
+  "goal": "请核对本期客户验收的运行及准确率。",
+  "initial": {
+   "directory": {
+    "K11": [
+     "acceptance",
+     "record",
+     46
+    ],
+    "K35": [
+     "acceptance",
+     "memo",
+     32
+    ],
+    "K42": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K47": [
+     "acceptance",
+     "seal",
+     45
+    ],
+    "K63": [
+     "acceptance",
+     "order",
+     109
+    ],
+    "K64": [
+     "acceptance",
+     "review",
+     65
+    ],
+    "K70": [
+     "acceptance",
+     "check",
+     53
+    ],
+    "K74": [
+     "acceptance",
+     "receipt",
+     58
+    ],
+    "K87": [
+     "acceptance",
+     "seal",
+     37
+    ],
+    "K93": [
+     "acceptance",
+     "annex",
+     60
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "K63"
+   ],
+   [
+    "document",
+    "K87"
+   ],
+   [
+    "document",
+    "K11"
+   ],
+   [
+    "table_hash",
+    "moved/028f2dbac7.csv"
+   ],
+   [
+    "table_hash",
+    "moved/a8e4549181.csv"
+   ],
+   [
+    "table_hash",
+    "moved/deeb9ed079.csv"
+   ],
+   [
+    "table_hash",
+    "moved/f72b2f3e3a.csv"
+   ],
+   [
+    "measure",
+    "R3"
+   ]
+  ],
+  "measured": {
+   "R3": {
+    "correct": 94,
+    "exact_percent": "94",
+    "n": 100,
+    "percent": 94.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K11": [
+     "acceptance",
+     "record",
+     46
+    ],
+    "K35": [
+     "acceptance",
+     "memo",
+     32
+    ],
+    "K42": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K47": [
+     "acceptance",
+     "seal",
+     45
+    ],
+    "K63": [
+     "acceptance",
+     "order",
+     109
+    ],
+    "K64": [
+     "acceptance",
+     "review",
+     65
+    ],
+    "K70": [
+     "acceptance",
+     "check",
+     53
+    ],
+    "K74": [
+     "acceptance",
+     "receipt",
+     58
+    ],
+    "K87": [
+     "acceptance",
+     "seal",
+     37
+    ],
+    "K93": [
+     "acceptance",
+     "annex",
+     60
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "opened": [
+   "K63",
+   "K87",
+   "K11"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 0,
+   "runs": 2
+  },
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 9472,
+  "cache_miss": 735,
+  "completion_tokens": 451,
+  "estimated_usd": 0.000818532,
+  "failure": null,
+  "known_usd": 0.000818532,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.386280262,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2678.7,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 10207,
+  "reasoning_tokens": 0,
+  "requests": 4,
+  "session_known_usd": 0.144523974,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 199,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000212388,
+    "ms": 619.23,
+    "prompt_tokens": 2247,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 144,
+    "completion_tokens": 118,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000198624,
+    "ms": 697.16,
+    "prompt_tokens": 2448,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 224,
+    "completion_tokens": 118,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000223392,
+    "ms": 666.35,
+    "prompt_tokens": 2656,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2688,
+    "cache_miss": 168,
+    "completion_tokens": 98,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000184128,
+    "ms": 689.67,
+    "prompt_tokens": 2856,
+    "reasoning_tokens": 0,
+    "request": 4,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

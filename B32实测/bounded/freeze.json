@@ -1,0 +1,141 @@
+{
+ "engine": {
+  "agent_review.py": "165e670ec5aa96d2b04f5cfbc676874077b0eb6d70982840323bb6adf997881f",
+  "api_agent_cli.py": "fd6fb7614c4436e01b7385895f55c9f955329b0676c40893c563c9efcb769bb7",
+  "benchtrust/evidence.py": "809c775de87f3680a97668c8c3a050ee58b4370c26d5e27566eb9266e57092da",
+  "benchtrust/jiuwen.py": "ee154bad2f3d12428a0bc4849fc9fed74fe7e6740f890a90d7c52f3b9d16903f",
+  "benchtrust/lineage.py": "2059c7e138306a3e16ffddceec7b58c0c71416e154bb42414002ea6361a01315",
+  "benchtrust/lineage_index.py": "ac34ffa1ee5fdb048984e0d6c049bd217ea1efc818314fa5a6c637fe6a7d197c",
+  "benchtrust/lineage_sdk.py": "2291e54c7067dcb72f7661e1903584f7b70f7cf15a74c6d187e8bae2e93ea6e5",
+  "benchtrust/meter.py": "b5bfa0907d2dd15f6daacb4fa6ae9bc8335cd189d6033f5f625ef6ebf47748f0",
+  "benchtrust/project.py": "daf4832dbdcdf5b0ad292f60aad88e8cf99325c777defaae3543034f93a70ce7"
+ },
+ "gold": "ef682ac11194d630bf516d55f4c6956a2b41cf00c45ba42b552c7e9e03d78070",
+ "inputs": {
+  "X01": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "d6068f15f14939c954d23127d56de237104f194d3e390c0b264039c443477226"
+  },
+  "X02": {
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "sha256": "8041a36044d0272b4755f2bb5af28af4eb63fc9afbda7fdb13f4641f4f605c3d"
+  },
+  "X03": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "bd3c2e614c6a006f37e556d6f7837e912aee246d5aef008cef9f212c35ed49c1"
+  },
+  "X04": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "4beb411d204b99eb9ada0e61727ccbee475b6fe9e9f824b7726ca7bb11dd2339"
+  },
+  "X05": {
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "sha256": "8f46012fafa0a39d204460e895a7b38615ccddc3a123b71bc110f9c1862e4b17"
+  },
+  "X06": {
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "sha256": "671a220b6549daec41ba94bccfd33f8d03e63d5c9a76355e51dd44c8f8ce16a6"
+  },
+  "X07": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "6829893d469bfd65aa0e7322fa81251a97701eb2a816d634f8cbc3eaab431c99"
+  },
+  "X08": {
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "sha256": "08ea9c97c12707af29520c914acce3de72bfb80d7e887425b94b875bd1c5e8f7"
+  },
+  "X09": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "b0d0ea4bbf27170c17fe3bce57bdee22db2f00ab5144cba0b16a9e8acacd53a0"
+  },
+  "X10": {
+   "goal": "不查客户验收，改看内部回归的结果。",
+   "sha256": "402ec11dac69b62637016b112d79943b5440307bc6cb902fd7a7df3fec3f8778"
+  },
+  "X11": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "7cad7ca359de603de226052496471f6e108642a7fcdbfec2d524579c672b0bae"
+  },
+  "X12": {
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "sha256": "580625ede74f7839b41f686b2a652436a46609b709619506967c8ab5050f98f6"
+  },
+  "X13": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "c51adc1ce1fd907bb90e152329cda2983a4c6b786e2749519e8b85cfa9858b58"
+  },
+  "X14": {
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "sha256": "e96b33704ec2a91fda5db75483c2e22aaf277c3c01a46e2907a87a842eba06c9"
+  },
+  "X15": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "fdf610547aa7158bb4d20ff4b9e62353d84ba97cfc7f9850b2879d13e7fe2496"
+  },
+  "X16": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "3425a424e51aff50c5aef0e67113ce0b47b66e05bdece11f311c870b141af807"
+  },
+  "X17": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "4becf0325331759d5c16d9de593708164b7cea27ef723cd26152490d62ef36b5"
+  },
+  "X18": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "419ed6d2fbb1f8d4ea479f8fb8b98257efd6cd6c25a6c2c33556dbd65dbe3e07"
+  },
+  "X19": {
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "sha256": "978b9fc87c8b942c7e9b637636c904d440ab8b3436ae4f21b29710003c15ddcb"
+  },
+  "X20": {
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "sha256": "86be3898f3483d1908b1f7208da47bed1d16f27f9824c03c21866f057eab7e8a"
+  }
+ },
+ "limited": true,
+ "modes": "ABEFC",
+ "primary": "strict passes of non-probe families, then stable families, then fewer requests, then A/B/E/F; three repeats; all failures retained",
+ "rounds": 3,
+ "rules": "scope, run, counts, evidence citations or precise required question; keep errors; no replacements",
+ "schema": "development",
+ "settings": {
+  "document_limit": 3,
+  "global_usd": 1.0,
+  "max_tokens": 360,
+  "model": "deepseek-flash",
+  "policy": "no takeover",
+  "rates": [
+   0.006,
+   0.3,
+   1.2
+  ],
+  "request_limits": {
+   "A": 0,
+   "B": 1,
+   "C": 7,
+   "E": 1,
+   "F": 2
+  },
+  "run_limit": 3,
+  "stop_margin": 0.01,
+  "temperature": 0,
+  "thinking": "disabled",
+  "unknown": "stop"
+ },
+ "source": {
+  "board.py": "341dc9b4396ddc46ceededddebd68613528609ad48a040843485dc7e70f13682",
+  "challenge.py": "dcda17ae75a67c8c20e5e09fc24183f26d6e9ae7bb925cdac4800a9ce62d1649",
+  "controls.py": "bd7fea5edefe6b3506d29698d486038db8d8c3979f527aa1d165df6e6c0b6afd",
+  "experiment.py": "85e3e63187fe5439c880e81b1ff1e6a3a1b825a49a341eb6144157c33747f28f",
+  "grading.py": "c12b9c7c355fdc063747a7e2602e9cf9233945271166d6ab7ee7924427288f81",
+  "independent.py": "b4348ce1d1d2baaef185296547a0a840abc33355c1d7187ae9b14e667251846b",
+  "ledger.py": "ab040cf75914b3ca50e253c2190982da2f388dca4283f690b09b2699a102d939",
+  "live.py": "fe00b7a59b03a4b7582c8832ce87f3fd143ee99f9a13123460bfd85528ef29c7",
+  "samples.py": "284945c59fb90fd6148d2d39ad0a2762cf1ff0b6dd24ea9a5d4887ace6f60946",
+  "trial.py": "c0df72b3f67b237d1b1d891ddb39f9b1be4a3d53e27e112e31347b74b5bd5999",
+  "vault.py": "73709d8108f642a268ed1f1c6d459d0aafa1702de7f3bfaa4adfbdc00f2d7c9b"
+ },
+ "usd_limit": 0.32,
+ "utc": 1797844203.2702534
+}

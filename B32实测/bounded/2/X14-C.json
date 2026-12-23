@@ -1,0 +1,363 @@
+{
+ "arm": "C",
+ "cycle": 2,
+ "digest": "7d9540fb2a9c6c92070bb2966b02941b4825eac31a9bf1776a3e7ac271695f82",
+ "elapsed_ms": 1623.985,
+ "job": "X14-C",
+ "limited": true,
+ "plan": "a6be31d643bfd7c8af5ccf711c57e1ae984de3bf809f9721cb268821022499f9",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K90"
+   ],
+   "counts": {
+    "correct": 72,
+    "exact_percent": "72",
+    "n": 100,
+    "percent": 72.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R3",
+   "scope": "regression"
+  },
+  "archive": "e96b33704ec2a91fda5db75483c2e22aaf277c3c01a46e2907a87a842eba06c9",
+  "bindings": {
+   "R3": {
+    "paths": [
+     "moved/bc5c61effe.csv",
+     "moved/922f6f4e39.csv"
+    ],
+    "sha256": [
+     "4db32419d50dbb9cf60e0da4241098e0fcca3ae83e093988714b9ff6f34c1306",
+     "0a52f06ae472ef0f78240f8217188abad807a4d4cb89810e23b5bf0be20afb33"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K90"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K90": "本期内测实际签收 R3，无其他条件。"
+     },
+     "opened": [
+      "K90"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000212988,
+    "sources": {
+     "K90": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/569853378.jsonl",
+      "sha256": "66d75ccb5ec167513b9222f8452f2c31ebbe2b5ff64536e49a8d86d04a960414"
+     }
+    },
+    "tool_ms": 0.148
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K90"
+     ],
+     "effect": "signed",
+     "run": "R3",
+     "scope": "regression"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 2,
+      "runs": 2
+     },
+     "turns_left": 5,
+     "verified": {
+      "correct": 72,
+      "exact_percent": "72",
+      "n": 100,
+      "percent": 72.0
+     }
+    },
+    "request": 2,
+    "request_usd": 0.000163224,
+    "sources": {},
+    "tool_ms": 0.425
+   }
+  ],
+  "goal": "本轮内部回归对应哪一版，正确率多少？",
+  "initial": {
+   "directory": {
+    "K15": [
+     "regression",
+     "review",
+     37
+    ],
+    "K41": [
+     "regression",
+     "check",
+     48
+    ],
+    "K47": [
+     "regression",
+     "seal",
+     69
+    ],
+    "K49": [
+     "regression",
+     "annex",
+     47
+    ],
+    "K56": [
+     "regression",
+     "order",
+     5
+    ],
+    "K58": [
+     "regression",
+     "memo",
+     58
+    ],
+    "K62": [
+     "regression",
+     "receipt",
+     56
+    ],
+    "K82": [
+     "regression",
+     "record",
+     34
+    ],
+    "K90": [
+     "regression",
+     "order",
+     109
+    ],
+    "K97": [
+     "regression",
+     "seal",
+     43
+    ]
+   },
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "io": [
+   [
+    "document",
+    "K90"
+   ],
+   [
+    "table_hash",
+    "moved/922f6f4e39.csv"
+   ],
+   [
+    "table_hash",
+    "moved/9f09088729.csv"
+   ],
+   [
+    "table_hash",
+    "moved/b1ccbb30b5.csv"
+   ],
+   [
+    "table_hash",
+    "moved/bc5c61effe.csv"
+   ],
+   [
+    "measure",
+    "R3"
+   ]
+  ],
+  "measured": {
+   "R3": {
+    "correct": 72,
+    "exact_percent": "72",
+    "n": 100,
+    "percent": 72.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K15": [
+     "regression",
+     "review",
+     37
+    ],
+    "K41": [
+     "regression",
+     "check",
+     48
+    ],
+    "K47": [
+     "regression",
+     "seal",
+     69
+    ],
+    "K49": [
+     "regression",
+     "annex",
+     47
+    ],
+    "K56": [
+     "regression",
+     "order",
+     5
+    ],
+    "K58": [
+     "regression",
+     "memo",
+     58
+    ],
+    "K62": [
+     "regression",
+     "receipt",
+     56
+    ],
+    "K82": [
+     "regression",
+     "record",
+     34
+    ],
+    "K90": [
+     "regression",
+     "order",
+     109
+    ],
+    "K97": [
+     "regression",
+     "seal",
+     43
+    ]
+   },
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "opened": [
+   "K90"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 2,
+   "runs": 2
+  },
+  "scope": "regression",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 4352,
+  "cache_miss": 339,
+  "completion_tokens": 207,
+  "estimated_usd": 0.000376212,
+  "failure": null,
+  "known_usd": 0.000376212,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.386280262,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 1622.23,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 4691,
+  "reasoning_tokens": 0,
+  "requests": 2,
+  "session_known_usd": 0.138023574,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 201,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000212988,
+    "ms": 907.76,
+    "prompt_tokens": 2249,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 138,
+    "completion_tokens": 90,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000163224,
+    "ms": 709.39,
+    "prompt_tokens": 2442,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

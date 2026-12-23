@@ -1,0 +1,50 @@
+{
+  "normal": [
+    0,
+    "clear",
+    3,
+    3,
+    {}
+  ],
+  "shuffled": [
+    0,
+    "clear",
+    3,
+    3,
+    {}
+  ],
+  "duplicate": [
+    1,
+    "suspected",
+    2,
+    2,
+    {
+      "预测 ID 重复": 1
+    }
+  ],
+  "missing": [
+    1,
+    "suspected",
+    2,
+    2,
+    {
+      "缺少预测": 1
+    }
+  ],
+  "conflict": [
+    1,
+    "suspected",
+    3,
+    2,
+    {
+      "真实标签不一致": 1
+    }
+  ],
+  "noid": [
+    1,
+    "note",
+    0,
+    0,
+    {}
+  ]
+}

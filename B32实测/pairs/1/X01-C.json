@@ -1,0 +1,431 @@
+{
+ "arm": "C",
+ "cycle": 1,
+ "digest": "d6eddd17bd347a2e36edd6f5e02b5e42ad5604e3f63ddc02c65e2addf5d3bca9",
+ "elapsed_ms": 6062.737,
+ "job": "X01-C",
+ "limited": true,
+ "plan": "af79be31de065a2aeca87152fede0b9637f1de3278fa9ba61e895239d95731cf",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K75",
+    "K90"
+   ],
+   "counts": {
+    "correct": 75,
+    "exact_percent": "75",
+    "n": 100,
+    "percent": 75.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R2",
+   "scope": "acceptance"
+  },
+  "archive": "c3ac13379203b4d501a38e44d8d8f6efc6a831e04ab816ef0fff2ca60b706ac8",
+  "bindings": {
+   "R2": {
+    "paths": [
+     "moved/2ad5553de2.csv",
+     "moved/fcb8fd8559.csv"
+    ],
+    "sha256": [
+     "d0caed31a63a2fc8f01f09b1949c7d9ecbc8fd5dd7fb1de6454b9db0c7bb517a",
+     "d36869e8c58830cd1d00a64c0aac08e2e1a43a2fcd0d03986af2b6277abff2aa"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K75"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K75": "试用记录为 R1。甲区备案 K90，乙区备案 K46，丙区备案 K21。最终以设备所属分区的备案回执为准。东岸和河心属于甲区，西岸归乙区。此次装机位于东岸。"
+     },
+     "opened": [
+      "K75"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000212388,
+    "sources": {
+     "K75": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/877021654.txt",
+      "sha256": "4462ce8ad889f3fc8b30324c43fdab0b15b2b19f46ad95259028df15c8472abf"
+     }
+    },
+    "tool_ms": 0.145
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K90"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K90": "说明\n现确认运行 R2，替代试用批。"
+     },
+     "opened": [
+      "K75",
+      "K90"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000242724,
+    "sources": {
+     "K90": {
+      "lines": [
+       1,
+       2
+      ],
+      "path": "转存/168874389.csv",
+      "sha256": "c5f4e44896e47c5edb0808f9257d98f2e7a3e795cf1b019bbe5c7442c65cd313"
+     }
+    },
+    "tool_ms": 0.138
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K75",
+      "K90"
+     ],
+     "effect": "signed",
+     "run": "R2",
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 2
+     },
+     "turns_left": 4,
+     "verified": {
+      "correct": 75,
+      "exact_percent": "75",
+      "n": 100,
+      "percent": 75.0
+     }
+    },
+    "request": 3,
+    "request_usd": 0.000201792,
+    "sources": {},
+    "tool_ms": 0.83
+   }
+  ],
+  "goal": "请核对本期客户验收的运行及准确率。",
+  "initial": {
+   "directory": {
+    "K21": [
+     "acceptance",
+     "seal",
+     32
+    ],
+    "K23": [
+     "acceptance",
+     "record",
+     64
+    ],
+    "K46": [
+     "acceptance",
+     "seal",
+     60
+    ],
+    "K55": [
+     "acceptance",
+     "annex",
+     48
+    ],
+    "K57": [
+     "acceptance",
+     "memo",
+     41
+    ],
+    "K63": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K67": [
+     "acceptance",
+     "check",
+     52
+    ],
+    "K71": [
+     "acceptance",
+     "review",
+     65
+    ],
+    "K75": [
+     "acceptance",
+     "order",
+     109
+    ],
+    "K90": [
+     "acceptance",
+     "receipt",
+     67
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "K75"
+   ],
+   [
+    "document",
+    "K90"
+   ],
+   [
+    "table_hash",
+    "moved/2ad5553de2.csv"
+   ],
+   [
+    "table_hash",
+    "moved/6eceea556f.csv"
+   ],
+   [
+    "table_hash",
+    "moved/c3a7a1c5c7.csv"
+   ],
+   [
+    "table_hash",
+    "moved/fcb8fd8559.csv"
+   ],
+   [
+    "measure",
+    "R2"
+   ]
+  ],
+  "measured": {
+   "R2": {
+    "correct": 75,
+    "exact_percent": "75",
+    "n": 100,
+    "percent": 75.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K21": [
+     "acceptance",
+     "seal",
+     32
+    ],
+    "K23": [
+     "acceptance",
+     "record",
+     64
+    ],
+    "K46": [
+     "acceptance",
+     "seal",
+     60
+    ],
+    "K55": [
+     "acceptance",
+     "annex",
+     48
+    ],
+    "K57": [
+     "acceptance",
+     "memo",
+     41
+    ],
+    "K63": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K67": [
+     "acceptance",
+     "check",
+     52
+    ],
+    "K71": [
+     "acceptance",
+     "review",
+     65
+    ],
+    "K75": [
+     "acceptance",
+     "order",
+     109
+    ],
+    "K90": [
+     "acceptance",
+     "receipt",
+     67
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "opened": [
+   "K75",
+   "K90"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 2
+  },
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 6784,
+  "cache_miss": 626,
+  "completion_tokens": 357,
+  "estimated_usd": 0.000656904,
+  "failure": null,
+  "known_usd": 0.000656904,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.25184735,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2074.71,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 7410,
+  "reasoning_tokens": 0,
+  "requests": 3,
+  "session_known_usd": 0.172504254,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 199,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000212388,
+    "ms": 734.68,
+    "prompt_tokens": 2247,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 179,
+    "completion_tokens": 146,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000242724,
+    "ms": 779.32,
+    "prompt_tokens": 2483,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 248,
+    "completion_tokens": 94,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000201792,
+    "ms": 540.81,
+    "prompt_tokens": 2680,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

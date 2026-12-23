@@ -1,0 +1,83 @@
+{
+  "schema": "hidden-regression/1.0",
+  "status": "hidden",
+  "overall": {
+    "n": 80,
+    "old": 58,
+    "new": 64,
+    "loss": 6,
+    "gain": 12,
+    "net": -6,
+    "old_pct": 72.5,
+    "new_pct": 80.0,
+    "delta_pp": 7.5
+  },
+  "axes": [
+    "slice_region",
+    "slice_channel"
+  ],
+  "min_n": 20,
+  "drop_pp": 10,
+  "coverage": {
+    "pairs": 1,
+    "observed_groups": 4,
+    "tested": 4,
+    "below_min_n": 0,
+    "matched": 1,
+    "omitted": 0
+  },
+  "findings": [
+    {
+      "filters": {
+        "slice_region": "East",
+        "slice_channel": "App"
+      },
+      "counts": {
+        "n": 20,
+        "old": 18,
+        "new": 12,
+        "loss": 6,
+        "gain": 0,
+        "net": 6,
+        "old_pct": 90.0,
+        "new_pct": 60.0,
+        "delta_pp": -30.0
+      },
+      "marginals": {
+        "slice_region": {
+          "n": 40,
+          "old": 30,
+          "new": 30,
+          "loss": 6,
+          "gain": 6,
+          "net": 0,
+          "old_pct": 75.0,
+          "new_pct": 75.0,
+          "delta_pp": 0.0
+        },
+        "slice_channel": {
+          "n": 40,
+          "old": 30,
+          "new": 30,
+          "loss": 6,
+          "gain": 6,
+          "net": 0,
+          "old_pct": 75.0,
+          "new_pct": 75.0,
+          "delta_pp": 0.0
+        }
+      },
+      "complement": {
+        "n": 60,
+        "old": 40,
+        "new": 52,
+        "loss": 0,
+        "gain": 12,
+        "net": -12,
+        "old_pct": 66.666667,
+        "new_pct": 86.666667,
+        "delta_pp": 20.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+ "arm": "C",
+ "cycle": 3,
+ "digest": "3e3632fbedc119250567670cfea1f7a21278a20f84bd6e9ce4424e8014bdb3f1",
+ "elapsed_ms": 2498.069,
+ "job": "X08-C",
+ "limited": true,
+ "plan": "a6be31d643bfd7c8af5ccf711c57e1ae984de3bf809f9721cb268821022499f9",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K26",
+    "K48"
+   ],
+   "counts": {
+    "correct": 80,
+    "exact_percent": "80",
+    "n": 100,
+    "percent": 80.0
+   },
+   "effect": "condition_met",
+   "issue": null,
+   "run": "R2",
+   "scope": "regression"
+  },
+  "archive": "08ea9c97c12707af29520c914acce3de72bfb80d7e887425b94b875bd1c5e8f7",
+  "bindings": {
+   "R1": {
+    "paths": [
+     "moved/c7b2115a69.csv",
+     "moved/4fbc22c10b.csv"
+    ],
+    "sha256": [
+     "b84d84fbcb3182e709912af79bb29b22421b39d4316e2ac30f7d65e09930f2fe",
+     "0ee0de4d2678374fe5bc4499d7c4cc9bfa1a88a5c4bf9202b68ed022517e892f"
+    ]
+   },
+   "R2": {
+    "paths": [
+     "moved/c7b2115a69.csv",
+     "moved/e357b6f6ff.csv"
+    ],
+    "sha256": [
+     "b84d84fbcb3182e709912af79bb29b22421b39d4316e2ac30f7d65e09930f2fe",
+     "1659d01956a7eff8f631b4567fd3ccf1cba80cf5362c48571e0fdcd77596a7bf"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K26"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K26": "已签 R1。核算标准见 K48，达标时改版。"
+     },
+     "opened": [
+      "K26"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000212988,
+    "sources": {
+     "K26": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/706769715.md",
+      "sha256": "b376a38aec370180045812c4e8ef4e8691160886172d8091925f18f31387f710"
+     }
+    },
+    "tool_ms": 0.132
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K48"
+     ],
+     "fact": "",
+     "prior": "R1",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K48": "新批 R2 的准确率比原批相对提升至少 25% 时生效，否则原件继续生效。"
+     },
+     "opened": [
+      "K26",
+      "K48"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000198924,
+    "sources": {
+     "K48": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/869236697.txt",
+      "sha256": "e202555cf2c9538fb3c75a7c95e5a5bb304b2f304c37a7b6217bbb37f8071f88"
+     }
+    },
+    "tool_ms": 0.129
+   },
+   {
+    "action": "compute",
+    "actor": "model",
+    "args": {
+     "prior": "R1",
+     "reason": "test_condition",
+     "runs": [
+      "R2",
+      "R1"
+     ]
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "comparisons": {
+      "R1 相比 R2": {
+       "百分点 pp": "-16 <25",
+       "相对增幅 %": "-20 <25"
+      },
+      "R2 相比 R1": {
+       "百分点 pp": "16 <25",
+       "相对增幅 %": "25 =25"
+      }
+     },
+     "measurements": {
+      "R1": {
+       "correct": 64,
+       "exact_percent": "64",
+       "n": 100,
+       "percent": 64.0
+      },
+      "R2": {
+       "correct": 80,
+       "exact_percent": "80",
+       "n": 100,
+       "percent": 80.0
+      }
+     },
+     "observed": {
+      "R1": {
+       "correct": 64,
+       "exact_percent": "64",
+       "n": 100,
+       "percent": 64.0
+      },
+      "R2": {
+       "correct": 80,
+       "exact_percent": "80",
+       "n": 100,
+       "percent": 80.0
+      }
+     },
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 4
+    },
+    "request": 3,
+    "request_usd": 0.000176892,
+    "sources": {},
+    "tool_ms": 0.658
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K26",
+      "K48"
+     ],
+     "effect": "condition_met",
+     "run": "R2",
+     "scope": "regression"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 1
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 3,
+     "verified": {
+      "correct": 80,
+      "exact_percent": "80",
+      "n": 100,
+      "percent": 80.0
+     }
+    },
+    "request": 4,
+    "request_usd": 0.000178596,
+    "sources": {},
+    "tool_ms": 0.073
+   }
+  ],
+  "goal": "本轮内部回归对应哪一版，正确率多少？",
+  "initial": {
+   "directory": {
+    "K16": [
+     "regression",
+     "order",
+     5
+    ],
+    "K26": [
+     "regression",
+     "order",
+     109
+    ],
+    "K37": [
+     "regression",
+     "annex",
+     53
+    ],
+    "K45": [
+     "regression",
+     "record",
+     52
+    ],
+    "K48": [
+     "regression",
+     "review",
+     65
+    ],
+    "K72": [
+     "regression",
+     "memo",
+     33
+    ],
+    "K78": [
+     "regression",
+     "seal",
+     37
+    ],
+    "K79": [
+     "regression",
+     "seal",
+     51
+    ],
+    "K82": [
+     "regression",
+     "receipt",
+     60
+    ],
+    "K94": [
+     "regression",
+     "check",
+     64
+    ]
+   },
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "io": [
+   [
+    "document",
+    "K26"
+   ],
+   [
+    "document",
+    "K48"
+   ],
+   [
+    "table_hash",
+    "moved/4fbc22c10b.csv"
+   ],
+   [
+    "table_hash",
+    "moved/9afaddb014.csv"
+   ],
+   [
+    "table_hash",
+    "moved/c7b2115a69.csv"
+   ],
+   [
+    "table_hash",
+    "moved/e357b6f6ff.csv"
+   ],
+   [
+    "measure",
+    "R2"
+   ],
+   [
+    "measure",
+    "R1"
+   ]
+  ],
+  "measured": {
+   "R1": {
+    "correct": 64,
+    "exact_percent": "64",
+    "n": 100,
+    "percent": 64.0
+   },
+   "R2": {
+    "correct": 80,
+    "exact_percent": "80",
+    "n": 100,
+    "percent": 80.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K16": [
+     "regression",
+     "order",
+     5
+    ],
+    "K26": [
+     "regression",
+     "order",
+     109
+    ],
+    "K37": [
+     "regression",
+     "annex",
+     53
+    ],
+    "K45": [
+     "regression",
+     "record",
+     52
+    ],
+    "K48": [
+     "regression",
+     "review",
+     65
+    ],
+    "K72": [
+     "regression",
+     "memo",
+     33
+    ],
+    "K78": [
+     "regression",
+     "seal",
+     37
+    ],
+    "K79": [
+     "regression",
+     "seal",
+     51
+    ],
+    "K82": [
+     "regression",
+     "receipt",
+     60
+    ],
+    "K94": [
+     "regression",
+     "check",
+     64
+    ]
+   },
+   "goal": "本轮内部回归对应哪一版，正确率多少？",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "opened": [
+   "K26",
+   "K48"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 1
+  },
+  "scope": "regression",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 9600,
+  "cache_miss": 726,
+  "completion_tokens": 410,
+  "estimated_usd": 0.0007674,
+  "failure": null,
+  "known_usd": 0.0007674,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.386280262,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2495.52,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 10326,
+  "reasoning_tokens": 0,
+  "requests": 4,
+  "session_known_usd": 0.156699426,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 201,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000212988,
+    "ms": 643.18,
+    "prompt_tokens": 2249,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 141,
+    "completion_tokens": 119,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000198924,
+    "ms": 702.96,
+    "prompt_tokens": 2445,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 225,
+    "completion_tokens": 79,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000176892,
+    "ms": 622.57,
+    "prompt_tokens": 2657,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2816,
+    "cache_miss": 159,
+    "completion_tokens": 95,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000178596,
+    "ms": 519.16,
+    "prompt_tokens": 2975,
+    "reasoning_tokens": 0,
+    "request": 4,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

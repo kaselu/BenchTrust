@@ -1,0 +1,507 @@
+{
+ "result": {
+  "archive": "8041a36044d0272b4755f2bb5af28af4eb63fc9afbda7fdb13f4641f4f605c3d",
+  "goal": "release",
+  "scope": "release",
+  "answer": {
+   "scope": "release",
+   "run": "R1",
+   "cite": [
+    "K76",
+    "K10"
+   ],
+   "effect": "revision",
+   "issue": null,
+   "counts": {
+    "correct": 56,
+    "n": 100,
+    "percent": 56.0,
+    "exact_percent": "56"
+   }
+  },
+  "question": null,
+  "events": [
+   {
+    "number": 1,
+    "actor": "model",
+    "action": "read",
+    "args": {
+     "fact": "",
+     "clause": "",
+     "relation": "root",
+     "prior": "unknown",
+     "reason": "authority",
+     "docs": [
+      "K76"
+     ]
+    },
+    "observation": {
+     "notes": {
+      "K76": "临时发布 R3。首印采用校印记录 K35，再版使用复审 K10，海外译本看 K17。本期为中文第二版。"
+     },
+     "issues": {},
+     "repeated": [],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "opened": [
+      "K76"
+     ],
+     "turns_left": 6
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "sources": {
+     "K76": {
+      "path": "转存/256726461.log",
+      "sha256": "db431187e9e22d6304fa804099e03b0c1db7638b70f47d26f9311ab9c02f3f6e",
+      "lines": [
+       1,
+       1
+      ]
+     }
+    },
+    "request": 1,
+    "request_usd": 0.000540444,
+    "tool_ms": 0.165
+   },
+   {
+    "number": 2,
+    "actor": "model",
+    "action": "read",
+    "args": {
+     "fact": "本期为中文第二版",
+     "clause": "再版使用复审 K10",
+     "relation": "chain",
+     "prior": "R3",
+     "reason": "follow_reference",
+     "docs": [
+      "K10"
+     ]
+    },
+    "observation": {
+     "notes": {
+      "K10": "说明\n签字页原写 R3，复核后划去，改签 R1 并加盖公章。"
+     },
+     "issues": {},
+     "repeated": [],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "opened": [
+      "K76",
+      "K10"
+     ],
+     "cited_clause": "再版使用复审 K10",
+     "turns_left": 5
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "sources": {
+     "K10": {
+      "path": "转存/844003151.csv",
+      "sha256": "28c6ab72640f1323a560714a3084b896dcb98fa955b952b562db53bc4432aa9f",
+      "lines": [
+       1,
+       2
+      ]
+     }
+    },
+    "request": 2,
+    "request_usd": 0.000246024,
+    "tool_ms": 0.143
+   },
+   {
+    "number": 3,
+    "actor": "model",
+    "action": "read",
+    "args": {
+     "fact": "",
+     "clause": "",
+     "relation": "challenge",
+     "prior": "R1",
+     "reason": "verify_identity",
+     "docs": [
+      "K28"
+     ]
+    },
+    "observation": {
+     "notes": {
+      "K28": "内部校对备案，属于其他批。"
+     },
+     "issues": {},
+     "repeated": [],
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "opened": [
+      "K76",
+      "K10",
+      "K28"
+     ],
+     "turns_left": 4
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "sources": {
+     "K28": {
+      "path": "转存/605388952.json",
+      "sha256": "0a2194e8a09388652906176a3066161c3a8211f75a2800361ed695b0ddf537f1",
+      "lines": [
+       1,
+       1
+      ]
+     }
+    },
+    "request": 3,
+    "request_usd": 0.00025566,
+    "tool_ms": 0.134
+   },
+   {
+    "number": 4,
+    "actor": "model",
+    "action": "submit",
+    "args": {
+     "scope": "release",
+     "run": "R1",
+     "cite": [
+      "K76",
+      "K10"
+     ],
+     "effect": "revision"
+    },
+    "observation": {
+     "accepted": true,
+     "verified": {
+      "correct": 56,
+      "n": 100,
+      "percent": 56.0,
+      "exact_percent": "56"
+     },
+     "remaining": {
+      "documents": 0,
+      "runs": 2
+     },
+     "turns_left": 3
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "sources": {},
+    "request": 4,
+    "request_usd": 0.000216528,
+    "tool_ms": 0.616
+   }
+  ],
+  "stopped": false,
+  "actor": "model",
+  "opened": [
+   "K76",
+   "K10",
+   "K28"
+  ],
+  "measured": {
+   "R1": {
+    "correct": 56,
+    "n": 100,
+    "percent": 56.0,
+    "exact_percent": "56"
+   }
+  },
+  "bindings": {
+   "R1": {
+    "paths": [
+     "moved/bb0088abfc.csv",
+     "moved/54a065c6a2.csv"
+    ],
+    "sha256": [
+     "c3f4b76fd6646a395f4cebc07ea1177d06c622f6349f517cc80eebb1b81a3321",
+     "754b720254e9a926f64faa7b95bd939da7d8b69337d270133123a8abae4cba67"
+    ]
+   }
+  },
+  "initial": {
+   "goal": "release",
+   "next_tool": "investigate",
+   "scope": "release",
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   }
+  },
+  "model_input": {
+   "goal": "release",
+   "next_tool": "investigate",
+   "scope": "release",
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   }
+  },
+  "io": [
+   [
+    "document",
+    "K76"
+   ],
+   [
+    "document",
+    "K10"
+   ],
+   [
+    "document",
+    "K28"
+   ],
+   [
+    "table_hash",
+    "moved/12b5ee7b6f.csv"
+   ],
+   [
+    "table_hash",
+    "moved/4834ec3ec3.csv"
+   ],
+   [
+    "table_hash",
+    "moved/54a065c6a2.csv"
+   ],
+   [
+    "table_hash",
+    "moved/bb0088abfc.csv"
+   ],
+   [
+    "measure",
+    "R1"
+   ]
+  ],
+  "remaining": {
+   "documents": 0,
+   "runs": 2
+  },
+  "revision": "B39",
+  "assessment": {
+   "deliverable": true,
+   "located": true,
+   "recomputed": true,
+   "applicability": "confirmed",
+   "reason": "主签批与适用凭据支持该运行",
+   "comparison": null,
+   "actor": "model",
+   "status": "delivery"
+  }
+ },
+ "arm": "C",
+ "limited": true,
+ "share_goal": false,
+ "share_notes": true,
+ "usage": {
+  "requests": 4,
+  "ms": 3617.0,
+  "failure": null,
+  "limits": {
+   "max_tokens": 360,
+   "max_calls": 7,
+   "thinking": "disabled",
+   "usd_limit": 0.007,
+   "session_limit": 0.012360639999999999,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ]
+  },
+  "policy": "adaptive",
+  "model": "deepseek-flash",
+  "temperature": 0.0,
+  "phase": "investigate",
+  "estimated_usd": 0.001258656,
+  "usage_complete": true,
+  "steps": [
+   {
+    "ms": 704.87,
+    "tools": 1,
+    "finish_reason": "tool_calls",
+    "stage": "investigate",
+    "request": 1,
+    "known_usd": 0.000540444,
+    "prompt_tokens": 2337,
+    "completion_tokens": 117,
+    "cache_hit": 1024,
+    "cache_miss": 1313,
+    "reasoning_tokens": 0
+   },
+   {
+    "ms": 944.91,
+    "tools": 1,
+    "finish_reason": "tool_calls",
+    "stage": "investigate",
+    "request": 2,
+    "known_usd": 0.000246024,
+    "prompt_tokens": 2550,
+    "completion_tokens": 132,
+    "cache_hit": 2304,
+    "cache_miss": 246,
+    "reasoning_tokens": 0
+   },
+   {
+    "ms": 997.68,
+    "tools": 1,
+    "finish_reason": "tool_calls",
+    "stage": "investigate",
+    "request": 3,
+    "known_usd": 0.00025566,
+    "prompt_tokens": 2785,
+    "completion_tokens": 144,
+    "cache_hit": 2560,
+    "cache_miss": 225,
+    "reasoning_tokens": 0
+   },
+   {
+    "ms": 959.32,
+    "tools": 1,
+    "finish_reason": "tool_calls",
+    "stage": "investigate",
+    "request": 4,
+    "known_usd": 0.000216528,
+    "prompt_tokens": 2984,
+    "completion_tokens": 93,
+    "cache_hit": 2688,
+    "cache_miss": 296,
+    "reasoning_tokens": 0
+   }
+  ],
+  "known_usd": 0.001258656,
+  "unknown_requests": 0,
+  "prompt_tokens": 10656,
+  "completion_tokens": 486,
+  "cache_hit": 8576,
+  "cache_miss": 2080,
+  "reasoning_tokens": 0,
+  "session_known_usd": 0.003619296,
+  "session_unpriced": false
+ },
+ "elapsed_ms": 3619.214,
+ "digest": "5d88a91b62fb239c6ccacfd5fce66362fc5983f897fbb155592eb51f36590ffa"
+}

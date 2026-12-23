@@ -1,0 +1,431 @@
+{
+ "arm": "C",
+ "cycle": 1,
+ "digest": "fd745ca4e9c76a96661f18e1fe254c5a129346ca76331a529bdd5b412abe360f",
+ "elapsed_ms": 1971.06,
+ "job": "X10-C",
+ "limited": true,
+ "plan": "a6be31d643bfd7c8af5ccf711c57e1ae984de3bf809f9721cb268821022499f9",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K51",
+    "K33"
+   ],
+   "counts": {
+    "correct": 73,
+    "exact_percent": "73",
+    "n": 100,
+    "percent": 73.0
+   },
+   "effect": "retain",
+   "issue": null,
+   "run": "R1",
+   "scope": "regression"
+  },
+  "archive": "402ec11dac69b62637016b112d79943b5440307bc6cb902fd7a7df3fec3f8778",
+  "bindings": {
+   "R1": {
+    "paths": [
+     "moved/b1ece51e92.csv",
+     "moved/60ff2db5f1.csv"
+    ],
+    "sha256": [
+     "f3824578b8bb9b21b961888ba75d47325587107d3da8b3e42a4f8cece7a031cc",
+     "3793a81572aa92a0a1127825e0bc51b9283837ddeacb4562dcca175e0fb587b2"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K51"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K51": "当前采用 R1。更正件 K33 确定调整范围。"
+     },
+     "opened": [
+      "K51"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000551376,
+    "sources": {
+     "K51": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/677303111.json",
+      "sha256": "1b966844412787c9067a82c745b12e7ebcc01be2208421852bc5e7f3bc41ef6b"
+     }
+    },
+    "tool_ms": 0.144
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K33"
+     ],
+     "fact": "",
+     "prior": "R1",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K33": "仅客户验收改用 R3。研发内部回归延续现状。"
+     },
+     "opened": [
+      "K51",
+      "K33"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000198024,
+    "sources": {
+     "K33": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/318235554.jsonl",
+      "sha256": "a7a817d3209e361d662e245ef8828d9dc30923c047380eaf94d82ca694f1b040"
+     }
+    },
+    "tool_ms": 0.152
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K51",
+      "K33"
+     ],
+     "effect": "retain",
+     "run": "R1",
+     "scope": "regression"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 2
+     },
+     "turns_left": 4,
+     "verified": {
+      "correct": 73,
+      "exact_percent": "73",
+      "n": 100,
+      "percent": 73.0
+     }
+    },
+    "request": 3,
+    "request_usd": 0.000190092,
+    "sources": {},
+    "tool_ms": 0.462
+   }
+  ],
+  "goal": "不查客户验收，改看内部回归的结果。",
+  "initial": {
+   "directory": {
+    "K26": [
+     "regression",
+     "order",
+     5
+    ],
+    "K33": [
+     "regression",
+     "annex",
+     50
+    ],
+    "K40": [
+     "regression",
+     "seal",
+     32
+    ],
+    "K42": [
+     "regression",
+     "check",
+     42
+    ],
+    "K44": [
+     "regression",
+     "memo",
+     66
+    ],
+    "K51": [
+     "regression",
+     "order",
+     109
+    ],
+    "K57": [
+     "regression",
+     "review",
+     51
+    ],
+    "K61": [
+     "regression",
+     "seal",
+     40
+    ],
+    "K84": [
+     "regression",
+     "receipt",
+     56
+    ],
+    "K85": [
+     "regression",
+     "record",
+     47
+    ]
+   },
+   "goal": "不查客户验收，改看内部回归的结果。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "io": [
+   [
+    "document",
+    "K51"
+   ],
+   [
+    "document",
+    "K33"
+   ],
+   [
+    "table_hash",
+    "moved/3b2c386562.csv"
+   ],
+   [
+    "table_hash",
+    "moved/3ce1d14bd6.csv"
+   ],
+   [
+    "table_hash",
+    "moved/60ff2db5f1.csv"
+   ],
+   [
+    "table_hash",
+    "moved/b1ece51e92.csv"
+   ],
+   [
+    "measure",
+    "R1"
+   ]
+  ],
+  "measured": {
+   "R1": {
+    "correct": 73,
+    "exact_percent": "73",
+    "n": 100,
+    "percent": 73.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K26": [
+     "regression",
+     "order",
+     5
+    ],
+    "K33": [
+     "regression",
+     "annex",
+     50
+    ],
+    "K40": [
+     "regression",
+     "seal",
+     32
+    ],
+    "K42": [
+     "regression",
+     "check",
+     42
+    ],
+    "K44": [
+     "regression",
+     "memo",
+     66
+    ],
+    "K51": [
+     "regression",
+     "order",
+     109
+    ],
+    "K57": [
+     "regression",
+     "review",
+     51
+    ],
+    "K61": [
+     "regression",
+     "seal",
+     40
+    ],
+    "K84": [
+     "regression",
+     "receipt",
+     56
+    ],
+    "K85": [
+     "regression",
+     "record",
+     47
+    ]
+   },
+   "goal": "不查客户验收，改看内部回归的结果。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "regression"
+  },
+  "opened": [
+   "K51",
+   "K33"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 2
+  },
+  "scope": "regression",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 5632,
+  "cache_miss": 1699,
+  "completion_tokens": 330,
+  "estimated_usd": 0.000939492,
+  "failure": null,
+  "known_usd": 0.000939492,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.386280262,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 1968.98,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 7331,
+  "reasoning_tokens": 0,
+  "requests": 3,
+  "session_known_usd": 0.098889834,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 896,
+    "cache_miss": 1352,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000551376,
+    "ms": 777.34,
+    "prompt_tokens": 2248,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 138,
+    "completion_tokens": 119,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000198024,
+    "ms": 603.84,
+    "prompt_tokens": 2442,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 209,
+    "completion_tokens": 94,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000190092,
+    "ms": 580.14,
+    "prompt_tokens": 2641,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

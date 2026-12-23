@@ -1,0 +1,4 @@
+id,y_true,y_pred
+03,A,B
+01,A,A
+02,B,B

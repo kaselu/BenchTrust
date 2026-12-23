@@ -1,0 +1,2 @@
+PyYAML==6.0.3
+pyarrow==23.0.1

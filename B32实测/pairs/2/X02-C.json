@@ -1,0 +1,531 @@
+{
+ "arm": "C",
+ "cycle": 2,
+ "digest": "3307b908fd9ebc57cfa9cfbb7737c11d1415c88e4a2716d6e83cd588e1f34db3",
+ "elapsed_ms": 2533.73,
+ "job": "X02-C",
+ "limited": true,
+ "plan": "af79be31de065a2aeca87152fede0b9637f1de3278fa9ba61e895239d95731cf",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K76",
+    "K35"
+   ],
+   "counts": {
+    "correct": 86,
+    "exact_percent": "86",
+    "n": 100,
+    "percent": 86.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R3",
+   "scope": "release"
+  },
+  "archive": "b0a605d2193d798a0998b640d9d84390b52d16b7f120aa2c62e09902e357cc1b",
+  "bindings": {
+   "R2": {
+    "paths": [
+     "moved/bb0088abfc.csv",
+     "moved/4834ec3ec3.csv"
+    ],
+    "sha256": [
+     "c3f4b76fd6646a395f4cebc07ea1177d06c622f6349f517cc80eebb1b81a3321",
+     "dddffd970b5e21a6250802ffeb1c3869eaa10f58101d5819d9118fc26cbc5cea"
+    ]
+   },
+   "R3": {
+    "paths": [
+     "moved/bb0088abfc.csv",
+     "moved/12b5ee7b6f.csv"
+    ],
+    "sha256": [
+     "c3f4b76fd6646a395f4cebc07ea1177d06c622f6349f517cc80eebb1b81a3321",
+     "3ab103a7988e0ee429b1f85250bb425ed22313ea92d2aa11eefaca6d105dd437"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K76"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K76": "临时发布 R3。首印采用校印记录 K35，再版使用复审 K10，海外译本看 K17。本期为中文首版。"
+     },
+     "opened": [
+      "K76"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000208488,
+    "sources": {
+     "K76": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/256726461.log",
+      "sha256": "458fe0304f05271d2d9bdc16a1d0e1c8ec5854efb5d0b5c4748f90e334f0b687"
+     }
+    },
+    "tool_ms": 0.135
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "首印采用校印记录 K35",
+     "docs": [
+      "K35"
+     ],
+     "fact": "",
+     "prior": "R3",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "cited_clause": "首印采用校印记录 K35",
+     "issues": {},
+     "notes": {
+      "K35": "校印栏记载 R2，双方已确认。"
+     },
+     "opened": [
+      "K76",
+      "K35"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000228324,
+    "sources": {
+     "K35": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/510187676.log",
+      "sha256": "2e83583b16a8870b12e284a2ec94906b169a61c68008a5a00cfb1b41aa68b437"
+     }
+    },
+    "tool_ms": 0.133
+   },
+   {
+    "action": "compute",
+    "actor": "model",
+    "args": {
+     "prior": "R3",
+     "reason": "test_condition",
+     "runs": [
+      "R3",
+      "R2"
+     ]
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "comparisons": {
+      "R2 相比 R3": {
+       "百分点 pp": "-24 ",
+       "相对增幅 %": "-1200/43 "
+      },
+      "R3 相比 R2": {
+       "百分点 pp": "24 ",
+       "相对增幅 %": "1200/31 "
+      }
+     },
+     "measurements": {
+      "R2": {
+       "correct": 62,
+       "exact_percent": "62",
+       "n": 100,
+       "percent": 62.0
+      },
+      "R3": {
+       "correct": 86,
+       "exact_percent": "86",
+       "n": 100,
+       "percent": 86.0
+      }
+     },
+     "observed": {
+      "R2": {
+       "correct": 62,
+       "exact_percent": "62",
+       "n": 100,
+       "percent": 62.0
+      },
+      "R3": {
+       "correct": 86,
+       "exact_percent": "86",
+       "n": 100,
+       "percent": 86.0
+      }
+     },
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 4
+    },
+    "request": 3,
+    "request_usd": 0.000180192,
+    "sources": {},
+    "tool_ms": 0.907
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K76",
+      "K35"
+     ],
+     "effect": "signed",
+     "run": "R3",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 1
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 3,
+     "verified": {
+      "correct": 86,
+      "exact_percent": "86",
+      "n": 100,
+      "percent": 86.0
+     }
+    },
+    "request": 4,
+    "request_usd": 0.000216528,
+    "sources": {},
+    "tool_ms": 0.083
+   }
+  ],
+  "goal": "给出这次对外发布使用的版本和准确率。",
+  "initial": {
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "K76"
+   ],
+   [
+    "document",
+    "K35"
+   ],
+   [
+    "table_hash",
+    "moved/12b5ee7b6f.csv"
+   ],
+   [
+    "table_hash",
+    "moved/4834ec3ec3.csv"
+   ],
+   [
+    "table_hash",
+    "moved/54a065c6a2.csv"
+   ],
+   [
+    "table_hash",
+    "moved/bb0088abfc.csv"
+   ],
+   [
+    "measure",
+    "R3"
+   ],
+   [
+    "measure",
+    "R2"
+   ]
+  ],
+  "measured": {
+   "R2": {
+    "correct": 62,
+    "exact_percent": "62",
+    "n": 100,
+    "percent": 62.0
+   },
+   "R3": {
+    "correct": 86,
+    "exact_percent": "86",
+    "n": 100,
+    "percent": 86.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K10": [
+     "release",
+     "review",
+     35
+    ],
+    "K16": [
+     "release",
+     "order",
+     5
+    ],
+    "K17": [
+     "release",
+     "annex",
+     33
+    ],
+    "K28": [
+     "release",
+     "seal",
+     47
+    ],
+    "K30": [
+     "release",
+     "receipt",
+     63
+    ],
+    "K35": [
+     "release",
+     "memo",
+     34
+    ],
+    "K51": [
+     "release",
+     "check",
+     57
+    ],
+    "K55": [
+     "release",
+     "seal",
+     59
+    ],
+    "K74": [
+     "release",
+     "record",
+     36
+    ],
+    "K76": [
+     "release",
+     "order",
+     109
+    ]
+   },
+   "goal": "给出这次对外发布使用的版本和准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "release"
+  },
+  "opened": [
+   "K76",
+   "K35"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 1
+  },
+  "scope": "release",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 9472,
+  "cache_miss": 861,
+  "completion_tokens": 432,
+  "estimated_usd": 0.000833532,
+  "failure": null,
+  "known_usd": 0.000833532,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.25184735,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2531.7,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 10333,
+  "reasoning_tokens": 0,
+  "requests": 4,
+  "session_known_usd": 0.17951445,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 186,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000208488,
+    "ms": 585.24,
+    "prompt_tokens": 2234,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 143,
+    "completion_tokens": 143,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000228324,
+    "ms": 655.86,
+    "prompt_tokens": 2447,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 236,
+    "completion_tokens": 79,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000180192,
+    "ms": 551.17,
+    "prompt_tokens": 2668,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2688,
+    "cache_miss": 296,
+    "completion_tokens": 93,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000216528,
+    "ms": 732.8,
+    "prompt_tokens": 2984,
+    "reasoning_tokens": 0,
+    "request": 4,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

@@ -1,0 +1,500 @@
+{
+ "arm": "C",
+ "cycle": 2,
+ "digest": "4f429c0f8aa0dbc0e7b502789906bd0b970dd068548e0176b2c8a131f01f822d",
+ "elapsed_ms": 2685.942,
+ "job": "X17-C",
+ "limited": true,
+ "plan": "a6be31d643bfd7c8af5ccf711c57e1ae984de3bf809f9721cb268821022499f9",
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "K91",
+    "K82",
+    "K13"
+   ],
+   "counts": {
+    "correct": 93,
+    "exact_percent": "93",
+    "n": 100,
+    "percent": 93.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R3",
+   "scope": "acceptance"
+  },
+  "archive": "4becf0325331759d5c16d9de593708164b7cea27ef723cd26152490d62ef36b5",
+  "bindings": {
+   "R3": {
+    "paths": [
+     "moved/7dc8d61292.csv",
+     "moved/e1353f2108.csv"
+    ],
+    "sha256": [
+     "fc51ac5266e37fde48377b83989975013e6e447f4b2e5bfe380816c1345079af",
+     "5edfb970e29da7dd27fde0ec551bbe3f09f60052b47517e255b7644f0a3d9b3f"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K91"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K91": "暂行 R3。提案 K13 的生效规则须结合核查记录 K82 判断。"
+     },
+     "opened": [
+      "K91"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000212388,
+    "sources": {
+     "K91": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/106410937.log",
+      "sha256": "46e769f83f2fa84cf0a3d8efb5d4d8209b92a2a677e143c2243ce768aad0289d"
+     }
+    },
+    "tool_ms": 0.121
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K82"
+     ],
+     "fact": "",
+     "prior": "R3",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K82": "供方已签，收货方只确认收件，明确拒绝签署提案。"
+     },
+     "opened": [
+      "K91",
+      "K82"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000223524,
+    "sources": {
+     "K82": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/40385190.jsonl",
+      "sha256": "5cf9dbf7b62b68fb161b333c2d0a0fa17a61623899dc5bab3be45755cd3df4d2"
+     }
+    },
+    "tool_ms": 0.136
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "K13"
+     ],
+     "fact": "",
+     "prior": "R3",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "K13": "只有双方都签名才启用 R2，缺一沿用原件。"
+     },
+     "opened": [
+      "K91",
+      "K82",
+      "K13"
+     ],
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 4
+    },
+    "request": 3,
+    "request_usd": 0.000222792,
+    "sources": {
+     "K13": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "转存/503417713.jsonl",
+      "sha256": "5283b94cc4523c498aa54c8331551b9f5ee350ee2fb49a2b64d3499f43828ecf"
+     }
+    },
+    "tool_ms": 0.156
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "K91",
+      "K82",
+      "K13"
+     ],
+     "effect": "signed",
+     "run": "R3",
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 0,
+      "runs": 2
+     },
+     "turns_left": 3,
+     "verified": {
+      "correct": 93,
+      "exact_percent": "93",
+      "n": 100,
+      "percent": 93.0
+     }
+    },
+    "request": 4,
+    "request_usd": 0.000183528,
+    "sources": {},
+    "tool_ms": 6.193
+   }
+  ],
+  "goal": "请核对本期客户验收的运行及准确率。",
+  "initial": {
+   "directory": {
+    "K13": [
+     "acceptance",
+     "memo",
+     47
+    ],
+    "K23": [
+     "acceptance",
+     "annex",
+     41
+    ],
+    "K42": [
+     "acceptance",
+     "seal",
+     59
+    ],
+    "K51": [
+     "acceptance",
+     "record",
+     49
+    ],
+    "K74": [
+     "acceptance",
+     "seal",
+     66
+    ],
+    "K82": [
+     "acceptance",
+     "check",
+     38
+    ],
+    "K86": [
+     "acceptance",
+     "review",
+     36
+    ],
+    "K87": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K88": [
+     "acceptance",
+     "receipt",
+     54
+    ],
+    "K91": [
+     "acceptance",
+     "order",
+     109
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "K91"
+   ],
+   [
+    "document",
+    "K82"
+   ],
+   [
+    "document",
+    "K13"
+   ],
+   [
+    "table_hash",
+    "moved/7d128c11a7.csv"
+   ],
+   [
+    "table_hash",
+    "moved/7dc8d61292.csv"
+   ],
+   [
+    "table_hash",
+    "moved/ccd24d84aa.csv"
+   ],
+   [
+    "table_hash",
+    "moved/e1353f2108.csv"
+   ],
+   [
+    "measure",
+    "R3"
+   ]
+  ],
+  "measured": {
+   "R3": {
+    "correct": 93,
+    "exact_percent": "93",
+    "n": 100,
+    "percent": 93.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "K13": [
+     "acceptance",
+     "memo",
+     47
+    ],
+    "K23": [
+     "acceptance",
+     "annex",
+     41
+    ],
+    "K42": [
+     "acceptance",
+     "seal",
+     59
+    ],
+    "K51": [
+     "acceptance",
+     "record",
+     49
+    ],
+    "K74": [
+     "acceptance",
+     "seal",
+     66
+    ],
+    "K82": [
+     "acceptance",
+     "check",
+     38
+    ],
+    "K86": [
+     "acceptance",
+     "review",
+     36
+    ],
+    "K87": [
+     "acceptance",
+     "order",
+     5
+    ],
+    "K88": [
+     "acceptance",
+     "receipt",
+     54
+    ],
+    "K91": [
+     "acceptance",
+     "order",
+     109
+    ]
+   },
+   "goal": "请核对本期客户验收的运行及准确率。",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "scope": "acceptance"
+  },
+  "opened": [
+   "K91",
+   "K82",
+   "K13"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 0,
+   "runs": 2
+  },
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": true,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 9472,
+  "cache_miss": 726,
+  "completion_tokens": 473,
+  "estimated_usd": 0.000842232,
+  "failure": null,
+  "known_usd": 0.000842232,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.386280262,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2683.95,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 10198,
+  "reasoning_tokens": 0,
+  "requests": 4,
+  "session_known_usd": 0.14156715,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 2048,
+    "cache_miss": 199,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000212388,
+    "ms": 705.7,
+    "prompt_tokens": 2247,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2304,
+    "cache_miss": 143,
+    "completion_tokens": 139,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000223524,
+    "ms": 810.0,
+    "prompt_tokens": 2447,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2432,
+    "cache_miss": 218,
+    "completion_tokens": 119,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000222792,
+    "ms": 593.49,
+    "prompt_tokens": 2650,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2688,
+    "cache_miss": 166,
+    "completion_tokens": 98,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000183528,
+    "ms": 561.59,
+    "prompt_tokens": 2854,
+    "reasoning_tokens": 0,
+    "request": 4,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}
