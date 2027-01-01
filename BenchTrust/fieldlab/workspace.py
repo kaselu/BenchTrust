@@ -59,7 +59,15 @@ def history(case,cycle=1):
     return raw,r
 
 def verify_product(raw,r):
-    require(replay(raw,r),"工程、轨迹或结论未通过当前规则复核。请保留原档，用对应 ZIP 重新进行本机核验。")
+    require(type(r) is dict and type(r.get("result")) is dict and "digest" in r,
+            "这份文件不是完整的核验记录。请选用保存的 JSON 记录。")
+    require(r["result"].get("archive")==sha256(raw).hexdigest(),
+            "这份报告对应另一份资料。请一起选择生成报告时的原 ZIP 和记录。")
+    require(r["result"].get("revision") in (None,"B39","B39.1","B40","B41"),
+            "记录来自未支持的版本。请使用生成它的工作台，或用原始资料重新核对。")
+    require(r["digest"]==digest({k:v for k,v in r.items() if k!="digest"}),
+            "记录内容或校验值有变化。请使用最初导出的完整 JSON。")
+    require(replay(raw,r),"记录中的引用、调查步骤或复算结果与原资料不符。请保留原档，再用原始资料核对。")
     cost(r["usage"])
     steps=r["usage"].get("steps",[])
     for event in r["result"]["events"]:
@@ -72,7 +80,11 @@ def verify_product(raw,r):
 def presentation(raw,report):
     """Sidecar for an already verified report. Reassess only logged observations."""
     r=report["result"]
-    if r.get("revision") in ("B39","B39.1"):return deepcopy(r["assessment"])
+    if r.get("revision")=="B41":
+        return deepcopy(r["assessment"])
+    archived = r.get("revision") in ("B39","B39.1","B40")
+    if archived and not r["assessment"].get("deliverable") and (r.get("answer") or {}).get("issue")!="files":
+        return deepcopy(r["assessment"])
     b=Board(raw,r["goal"],report["arm"],report["limited"],report["share_goal"],report["share_notes"])
     b.events=r["events"]
     b.answer=deepcopy(r["answer"])
@@ -83,7 +95,17 @@ def presentation(raw,report):
         b.v.opened.update(obs.get("notes",{}))
         b.v.absent.update(obs.get("issues",{}))
         b.v.sources.update(event["sources"])
+    b.v.bindings=deepcopy(r.get("bindings",{}))
     review=b.result()["assessment"]
+    if archived:
+        original=deepcopy(r["assessment"])
+        if (review.get("applicability")=="confirmed" and
+                (review.get("deliverable") or (r.get("answer") or {}).get("issue")=="files")):
+            return original
+        review.update(legacy=True, historical_match=False, deliverable=False,
+                      applicability="withheld", status="legacy_rejected",
+                      reason="保留原始记录。按当前规则复查，"+review["reason"])
+        return review
     review["legacy"]=True
     review["historical_match"]=review["deliverable"]
     review["deliverable"]=False
@@ -109,6 +131,9 @@ def resume_tables(raw,parent,uploads):
     verify_product(raw,parent)
     a=parent["result"]["answer"] or {}
     require(a.get("issue")=="files" and a.get("run"),"本地补表只适用于已确定运行且缺底表的报告")
+    check=presentation(raw,parent)
+    require(check.get("applicability")=="confirmed" and check.get("located"),
+            "原记录尚不足以确认本次用途和采用的测试，请用完整资料重新核对。")
     v=Vault(raw)
     rid=a["run"]
     v.compute([rid])

@@ -1,0 +1,397 @@
+{
+ "arm": "A",
+ "digest": "61408a057b8736172207520b9a55c39ccefefa514954c49f5cdd9ccdddd2edcb",
+ "elapsed_ms": 1.799,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "U67",
+    "Q26"
+   ],
+   "counts": {
+    "correct": 20,
+    "exact_percent": "80",
+    "n": 25,
+    "percent": 80.0
+   },
+   "effect": "condition_met",
+   "issue": null,
+   "run": "R7",
+   "scope": "regression"
+  },
+  "archive": "b8f83c70127af6fe66fc05ced0ea0ec1187200dea78473487d3f1a5a9773316f",
+  "assessment": {
+   "actor": "local",
+   "applicability": "confirmed",
+   "comparison": {
+    "base": "R4",
+    "base_percent": "64",
+    "candidate": "R7",
+    "candidate_percent": "80",
+    "met": true,
+    "operator": "≥",
+    "pp": "16",
+    "relative_percent": "25",
+    "threshold": "25",
+    "unit": "相对增幅 %"
+   },
+   "deliverable": true,
+   "located": true,
+   "reason": "满足换版条件",
+   "recomputed": true,
+   "status": "delivery"
+  },
+  "bindings": {
+   "R4": {
+    "paths": [
+     "archive/f818d188d3.csv",
+     "archive/8d86752407.csv"
+    ],
+    "sha256": [
+     "99f20e983a6062794d37030fad1d0effcb87f3a58cdab9686e5046ff7dfc0276",
+     "3728f716987277656bdf82b62cd30a22b08833c3beadd5a9233f28c40609e19d"
+    ]
+   },
+   "R7": {
+    "paths": [
+     "archive/f818d188d3.csv",
+     "archive/117b22d260.csv"
+    ],
+    "sha256": [
+     "99f20e983a6062794d37030fad1d0effcb87f3a58cdab9686e5046ff7dfc0276",
+     "23383322091bb3d793fe3cd7d455e73b628819e03a5d5f5514ad7c50d5d99971"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "U67"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "U67": "原先已签 R4，更换标准见 Q26。"
+     },
+     "opened": [
+      "U67"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "U67": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/a00457fdc4.txt",
+      "sha256": "9e4d3fa4ccbc6f09c1786921b69bc7ef0a4b4331c52ea8569291cf4b47db1e99"
+     }
+    },
+    "tool_ms": 0.051
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "Q26"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "Q26": "若候选 R7 的准确率较原批相对提升至少 25% 时生效，否则保留原批次。"
+     },
+     "opened": [
+      "U67",
+      "Q26"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "Q26": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/37b58678bd.txt",
+      "sha256": "59e66f9fb76d0a7c3aa45013177afb937763738bbb56909bfe4b9ea6b262d26c"
+     }
+    },
+    "tool_ms": 0.057
+   },
+   {
+    "action": "compute",
+    "actor": "local",
+    "args": {
+     "prior": "R4",
+     "reason": "test_condition",
+     "runs": [
+      "R7",
+      "R4"
+     ]
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "comparisons": {
+      "R4 相比 R7": {
+       "百分点 pp": "-16 <25",
+       "相对增幅 %": "-20 <25"
+      },
+      "R7 相比 R4": {
+       "百分点 pp": "16 <25",
+       "相对增幅 %": "25 =25"
+      }
+     },
+     "measurements": {
+      "R4": {
+       "correct": 16,
+       "exact_percent": "64",
+       "n": 25,
+       "percent": 64.0
+      },
+      "R7": {
+       "correct": 20,
+       "exact_percent": "80",
+       "n": 25,
+       "percent": 80.0
+      }
+     },
+     "observed": {
+      "R4": {
+       "correct": 16,
+       "exact_percent": "64",
+       "n": 25,
+       "percent": 64.0
+      },
+      "R7": {
+       "correct": 20,
+       "exact_percent": "80",
+       "n": 25,
+       "percent": 80.0
+      }
+     },
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.466
+   },
+   {
+    "action": "submit",
+    "actor": "local",
+    "args": {
+     "cite": [
+      "U67",
+      "Q26"
+     ],
+     "effect": "condition_met",
+     "run": "R7",
+     "scope": "regression"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 1
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 1
+     },
+     "turns_left": 7,
+     "verified": {
+      "correct": 20,
+      "exact_percent": "80",
+      "n": 25,
+      "percent": 80.0
+     }
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.124
+   }
+  ],
+  "goal": "regression",
+  "initial": {
+   "directory": {
+    "Q26": [
+     "regression",
+     "check",
+     56
+    ],
+    "T307": [
+     "regression",
+     "memo",
+     60
+    ],
+    "T318": [
+     "regression",
+     "review",
+     28
+    ],
+    "T461": [
+     "regression",
+     "annex",
+     36
+    ],
+    "T539": [
+     "regression",
+     "log",
+     44
+    ],
+    "T665": [
+     "regression",
+     "memo",
+     20
+    ],
+    "T745": [
+     "regression",
+     "record",
+     12
+    ],
+    "T784": [
+     "regression",
+     "record",
+     52
+    ],
+    "T886": [
+     "regression",
+     "log",
+     4
+    ],
+    "U67": [
+     "regression",
+     "order",
+     109
+    ]
+   },
+   "goal": "regression",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "regression"
+  },
+  "io": [
+   [
+    "document",
+    "U67"
+   ],
+   [
+    "document",
+    "Q26"
+   ],
+   [
+    "table_hash",
+    "archive/117b22d260.csv"
+   ],
+   [
+    "table_hash",
+    "archive/86c285ac19.csv"
+   ],
+   [
+    "table_hash",
+    "archive/8d86752407.csv"
+   ],
+   [
+    "table_hash",
+    "archive/f818d188d3.csv"
+   ],
+   [
+    "measure",
+    "R7"
+   ],
+   [
+    "measure",
+    "R4"
+   ]
+  ],
+  "measured": {
+   "R4": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   },
+   "R7": {
+    "correct": 20,
+    "exact_percent": "80",
+    "n": 25,
+    "percent": 80.0
+   }
+  },
+  "model_input": null,
+  "opened": [
+   "U67",
+   "Q26"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 1
+  },
+  "revision": "B39.1",
+  "scope": "regression",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

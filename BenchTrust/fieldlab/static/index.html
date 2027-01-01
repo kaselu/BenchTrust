@@ -1,18 +1,80 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="desk" content="__NONCE__"><title>BenchTrust · 调查工作台</title><link rel="stylesheet" href="/desk.css"><script src="/desk.js" defer></script></head>
-<body data-sdk="__SDK__"><header><div class="top"><div class="brand"><svg width="31" height="34" viewBox="0 0 32 36" aria-hidden="true"><path fill="#08624f" d="M2 6 16 1l14 5v12Q29 29 16 35 3 29 2 18Z"/><path stroke="#c3f678" stroke-width="3" fill="none" d="m8 17 6 6 10-12"/></svg>BenchTrust<span>Astra</span></div><div class="pill" id="status">● 只在本机运行</div></div></header>
-<main><div class="title"><div><div class="kicker">EVIDENCE REVIEW　 /　 B39.1</div><h1>哪次运行的准确率可以采用？</h1><p>追查签批依据，核对适用范围，再用原始底表复算。</p></div><div class="row"><button id="upload">打开新工程</button><button id="demo" class="green">从头演示 X01　↗</button></div></div>
-<section class="panel controls"><nav aria-label="调查方式"><button data-mode="history" class="selected">模型实测回放</button><button data-mode="local">本地规则核验</button><button data-mode="live">实时模型调查</button></nav>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="desk" content="__NONCE__"><title>BenchTrust · 分类模型测试报告助手</title>
+<link rel="stylesheet" href="/desk.css"><script src="/desk.js" defer></script></head>
+<body data-sdk="__SDK__">
+<header><div class="top"><div class="brand"><svg width="29" height="32" viewBox="0 0 32 36" aria-hidden="true"><path fill="#08624f" d="M2 6 16 1l14 5v12Q29 29 16 35 3 29 2 18Z"/><path stroke="#c3f678" stroke-width="3" fill="none" d="m8 17 6 6 10-12"/></svg>BenchTrust<span>测试报告助手</span></div>
+<div class="row"><div class="pill" id="status" role="status">● 只在本机运行</div><button class="link" id="help">使用说明</button></div></div></header>
+<main>
+<div class="title"><div><h1>核对分类模型的测试结果</h1><p>提供确认文件、标准答案和各次测试的预测表。助手会找到最终认可的那次测试，算出准确率，列出分错的记录。</p></div>
+<div class="row"><button id="openReview" class="link">复查已有报告</button><button id="upload">打开资料包</button><button class="green" id="build">用自己的表格</button></div></div>
+<section class="panel controls">
+<nav aria-label="核对方式"><button data-mode="history" class="selected">看演示案例</button><button data-mode="local">离线核对</button><button data-mode="live">联网查证</button><button class="link" id="how">怎样选择核对方式？</button></nav>
 <div class="block"><p id="hint"></p>
 <div id="bar">
-<div id="cases" class="row"><button data-record="X01">X01　西岸验收</button><button data-record="P01">P01　改到东岸</button><button data-record="P04">P04　缺少回执</button><button data-record="X02">X02　版本改判</button><button data-record="X08">X08　增幅门槛</button><button data-record="P02">P02　提交被拒</button><select id="records" aria-label="选择其他实测案例"><option value="">全部 12 题</option></select></div>
-<details id="more"><summary>历史与导入</summary><div class="flex"><span>B38 历史</span><select id="examples" aria-label="历史样例"></select><select id="cycle" aria-label="轮次"><option value="1">第 1 轮</option><option value="2">第 2 轮</option><option value="3">第 3 轮</option></select><button id="load">查看历史回放</button></div>
-<div class="flex"><button id="pick">选原工程 ZIP</button><button id="restore">导入报告</button><span>先选对应的 ZIP，再选择导出的 JSON。</span></div></details></div>
-<div id="goalrow" class="flex"><input type="text" id="goal" maxlength="240" value="请核对本期客户验收的运行及准确率。" aria-label="调查目标"><button id="selectZip">选择 ZIP</button><button id="go" class="green">开始核验</button></div>
-<div id="privacy" hidden><p>请先核对脱敏范围。选择正文授权后预览，再确认付费。预览仅本机处理，5 分钟内有效。</p><label><input type="checkbox" id="share">允许发送目标原句</label><label><input type="checkbox" id="notes">允许发送选中的文书正文，已确认脱敏</label><button id="view">预览发送范围</button><pre id="preview"></pre></div>
-<div class="line"><span id="file">尚未加载工程</span><button id="archive" class="link">下载当前工程</button></div><p id="warn" role="alert"></p></div></section>
-<div class="layout"><section class="panel"><div class="cap"><h2>调查轨迹</h2><span id="mode"></span></div><div class="strip"><span id="budget">最多读取 3 份正文</span><span id="paid">本次未联网</span></div><div class="row manage"><button id="restart">回到起点</button><button id="prev">上一步</button><button id="next">下一步</button><button id="all">完整回放</button><span id="step"></span><button id="pause">暂停</button><button id="continue">继续</button><button id="cancel">取消</button></div><div id="events"></div></section>
-<aside><section class="panel"><div class="cap"><h2>本次结论</h2><button id="export" class="link">导出报告 ↓</button></div><div id="out" aria-live="polite" class="block"></div></section><section class="panel"><div class="cap"><h2>原始依据</h2><span>位置与指纹留在本机</span></div><div class="block" id="source"></div></section></aside></div>
-<section class="panel block" id="follow"><h2>补件与续查</h2><p>只缺底表时可按指纹补齐，全程离线。签批、目标或范围变化时，重新核验并保留前后差异。请先导出旧报告。</p><div class="row"><button id="fill">补齐匹配底表</button><button id="replace">更换工程并保留对照</button><button id="retarget">调整目标</button><button id="decline">暂不补件</button></div><pre id="diff"></pre></section>
-<footer>BenchTrust Astra　·　B39.1　 /　示例为合成工程。结论仅覆盖已查证的范围，正式采用前请复核签批语义。</footer></main>
-<input type="file" id="zip" accept=".zip" hidden><input type="file" id="report" accept=".json" hidden><input type="file" id="tables" multiple accept=".csv,.parquet" hidden></body></html>
-
+<div id="cases" class="row">
+<button data-record="N08">原稿和盖章件不一致</button><button data-record="N03">客户还没签字</button><button data-record="N02">评审没同意</button><button data-record="N05">两份决定不一致</button><button data-record="N07">能换新版吗</button>
+<select id="records" aria-label="更多实测案例"><option value="">更多案例</option></select>
+<button id="compare" class="light">对比离线和联网</button></div>
+</div>
+<div id="goalrow" class="flex"><label for="goal">想核对什么？</label><input type="text" id="goal" maxlength="240" value="请核对客户验收该采用哪次测试，并计算分类准确率。"><button id="selectZip">选择资料包</button><button id="go" class="green">开始核对</button></div>
+<div id="privacy" hidden><p>先看哪些内容会发给模型。预览只在本机进行，5 分钟内有效。</p>
+<label><input type="checkbox" id="share">同时发送我的提问原句（可选）</label><label><input type="checkbox" id="notes">已检查隐私，允许发送选中的文件正文</label><button id="view">预览发送范围</button>
+<div id="shareSummary" hidden></div><details id="exactScope" hidden><summary>查看文件清单及发送内容</summary><pre id="preview"></pre></details></div>
+<div class="line"><span id="file">请选择资料</span><div class="row files"><button id="copyEdit" class="light">复制并修改</button><button id="undoCopy" hidden>还原原件</button><button id="demo" class="link">从第一步看</button><button id="archive" class="link">下载资料包</button></div></div>
+<p id="warn" role="alert"></p></div></section>
+<section class="panel" id="contrast" hidden aria-live="polite"><div class="cap"><h2>同一份材料，离线和联网分别做到了什么？</h2><button id="hideCompare" class="link">收起对比</button></div><div id="twoways"></div></section>
+<div class="layout" id="findings">
+<aside>
+<section class="panel resultpanel"><div class="cap"><h2>核对结果</h2><div class="row"><button id="readable" class="link">下载报告</button><button id="export" class="link">保存复查记录</button></div></div><div id="out" aria-live="polite" class="block"></div></section>
+<section class="panel block" id="follow"><h2 id="followTitle">有了新资料？</h2><p id="followText">可换一份资料重新核对，再比较两份结果。建议先保存当前报告。</p><div class="row"><button id="fill">补表或复查回执</button><button id="replace">换资料再对比</button><button id="retarget">更改用途</button><button id="decline">稍后再说</button></div><pre id="diff"></pre></section>
+</aside>
+<section class="panel path"><div class="cap"><h2>怎么查到的？</h2><span id="mode"></span></div>
+<div id="story"></div>
+<div class="row manage"><button id="restart">从头看</button><button id="prev">上一步</button><button id="next" class="light">下一步</button><button id="all">看完整结果</button><span id="step"></span><button id="pause">暂停</button><button id="continue">继续</button><button id="cancel">取消</button></div>
+<details class="trace" id="original"><summary>查看文件原文和出处</summary><div id="source"></div></details>
+<details class="trace" id="technical"><summary>查看完整操作记录与费用</summary><div class="strip"><span id="budget"></span><span id="paid"></span></div><div id="events"></div></details>
+</section></div>
+<details class="panel block" id="more"><summary>复查已保存的报告，或查看早期测试</summary>
+<div class="flex"><button id="pick">选择原资料包</button><button id="restore">打开复查记录</button><span>先选 ZIP 资料包，再选对应的 JSON 记录。</span></div>
+<div class="flex"><span>早期案例</span><select id="examples" aria-label="历史样例"></select><select id="cycle" aria-label="轮次"><option value="1">第 1 轮</option><option value="2">第 2 轮</option><option value="3">第 3 轮</option></select><button id="load">看早期回放</button></div></details>
+<footer>BenchTrust　·　Astra 团队　　案例使用模拟材料。打开回放和复查报告都不会产生模型费用。</footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="cap"><h2 id="guideTitle">第一次使用 BenchTrust</h2><button data-close class="link">关闭</button></div><div class="block helpbody">
+<h3>它检查已经做完的测试</h3><p>例如，顾客说“鞋子小了一码，我要退货”，客服系统却把人转去了查快递。核对时，助手会比较人工标好的正确去向和系统实际的分配结果，把这种错误单独列出来。</p>
+<h3>需要准备什么？</h3><p>先选“用自己的表格”。从电子表格复制两列，第一列是编号，第二列是标准答案或系统预测。再贴入对应的确认文件。已有完整资料包可直接打开。</p>
+<h3>什么时候需要联网？</h3><p><strong>离线核对</strong>适合文件关系清楚的任务。电脑按已有规则查找依据、对表，资料不外发。</p><p><strong>联网查证</strong>适合提议被退回、文件待签或需跟着原文找另一份文件的情况。模型逐步查证，能引用具体原因请你补充材料。原始表格留在本机。调用前需要你的同意，并按使用量计费。</p>
+<h3>给同事看什么？</h3><p>“下载报告”保存能直接阅读的结果。“保存复查记录”配合原资料包，可以重新核对。需要核实签字真伪时，请联系文件签发人。</p>
+<button class="green" data-close>知道了</button></div></dialog>
+<dialog id="builder" aria-labelledby="buildTitle"><div class="cap"><h2 id="buildTitle">用表格开始核对</h2><button class="link" data-close>关闭</button></div>
+<div class="block"><div class="row between"><p>从电子表格复制含表头的两列，或打开 CSV 文件。</p><button class="light" id="fillExample">试填 5 条客服留言</button></div>
+<label class="field">这份报告用于 <select id="intent"><option value="acceptance">客户验收</option><option value="release">对外发布</option><option value="regression">内部版本比较</option></select></label>
+<div class="inputs"><div><div class="cap mini"><label for="truth">标准答案</label><button data-text="truth" class="link">打开 CSV</button></div><textarea id="truth" spellcheck="false" placeholder="编号,标准答案&#10;01,办退货&#10;02,查快递"></textarea></div>
+<div id="predictionSlots"></div></div>
+<div class="row"><button id="addPrediction" class="link">＋ 再加一次测试</button><small>最多 3 份测试表，编号要与确认文件一致。</small></div>
+<div class="cap mini"><label for="decision">确认文件原文</label><button data-text="decision" class="link">打开文本文件</button></div>
+<textarea id="decision" maxlength="500" placeholder="请粘贴原文，不要改写。例如：客户确认采用 R2。"></textarea>
+<p class="tiny">单份文件最多 500 字。R2 指 2 号测试。若文件中引用了其他记录，请使用完整资料包。本页只整理材料，不会调用模型。</p>
+<div id="mapping" hidden aria-live="polite"></div><p id="builderWarn" role="alert"></p><div class="row between"><button id="resetForm">清空</button><div class="row"><button id="mapPreview" class="light">先核对列名</button><button id="makeLive">带到联网预览</button><button id="makeLocal" class="green">开始离线核对</button></div></div></div></dialog>
+<dialog id="editBox" aria-labelledby="editTitle"><div class="cap"><h2 id="editTitle">复制并修改</h2><button class="link" data-close>关闭</button></div>
+<div class="block"><p>只改副本。试一试换一份确认件，或修改一条预测，再比较前后结果。正式交接请使用签发方提供的原件。</p>
+<label class="field">要修改的材料 <select id="editWhich"></select></label>
+<section id="editDocument"><label for="editText">文件内容</label><textarea id="editText" maxlength="500" spellcheck="false"></textarea>
+<label><input id="editRemove" type="checkbox"> 从副本移除这份文件，保留目录中的文号</label></section>
+<section id="editTable" hidden><div class="row"><label><input id="editReverse" type="checkbox"> 只颠倒预测表行序</label><label><input id="editWrong" type="checkbox" checked> 只看分错的</label></div>
+<div id="editNumbers"><div class="row"><input id="editFind" type="search" maxlength="160" placeholder="输入记录编号" aria-label="输入记录编号"><button id="editSearch">查找</button><button id="editBack">上一页</button><button id="editNext">下一页</button></div>
+<label class="field">选择记录 <select id="editRow"></select></label>
+<p id="editActual"></p><label class="field">改为 <input id="editValue" type="text" maxlength="256" autocomplete="off"></label><div class="row" id="editLabels"></div></div></section>
+<small id="editPath"></small><p id="editWarn" role="alert"></p>
+<div class="row between"><button id="editRevert">撤销当前输入</button><div class="row"><button id="editLive">带到联网预览</button><button id="editLocal" class="green">用副本在本机重算</button></div></div>
+</div></dialog>
+<dialog id="guardBox" aria-labelledby="guardTitle"><div class="cap"><h2 id="guardTitle">交付前再算一次</h2><button data-close class="link">关闭</button></div>
+<div class="block"><p>Evidence Guard 插件在本机重新配对两张表，检查报告中的准确率和增幅。只核对数值，不鉴定签章。</p>
+<div id="guardChecks" aria-live="polite"></div>
+<section id="changeClaim" hidden><h3>检查你准备写进报告的增幅</h3>
+<div class="row"><label>提高了 <input id="claimValue" type="number" step="any" required></label><select id="claimMetric" aria-label="增幅单位"><option value="percentage_points">个百分点</option><option value="relative_percent">%（相对增幅）</option></select>
+<button id="guardTry">检查写法</button><button class="light" id="guardFix" hidden>用复算值改正并再查</button></div><p id="claimResult" aria-live="polite"></p></section>
+</div></dialog>
+<dialog id="rowsDialog" aria-labelledby="rowsTitle"><div class="cap"><h2 id="rowsTitle">逐条核对</h2><button data-close class="link">关闭</button></div>
+<div class="block"><div class="row between"><strong id="rowsCount"></strong><div class="row"><button id="wrongOnly">只看分错的</button><button id="allRows">看全部</button></div></div><div id="rowsBody"></div><div class="row between"><small id="rowsNote"></small><div class="row"><button id="backPage">上一页</button><button id="nextPage">下一页</button></div></div></div></dialog>
+<input type="file" id="zip" accept=".zip" hidden><input type="file" id="report" accept=".json" hidden><input type="file" id="tables" multiple accept=".csv,.parquet,.json" hidden><input type="file" id="pasteFile" hidden></body></html>

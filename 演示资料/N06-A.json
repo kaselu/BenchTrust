@@ -1,0 +1,234 @@
+{
+ "arm": "A",
+ "digest": "7b3a4eebaaa455e4adbd05903830dd4cc2c7c8f81cbe62a71b1ff58d0fecb6ba",
+ "elapsed_ms": 0.402,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "A55"
+   ],
+   "issue": "missing",
+   "refs": [
+    "B36"
+   ],
+   "run": null,
+   "scope": "acceptance"
+  },
+  "archive": "6190fa3490f924922d0d69a3ecb3f019a8d1a5f9a7e0d1ec859c041399b5365c",
+  "assessment": {
+   "actor": "local",
+   "applicability": "withheld",
+   "comparison": null,
+   "deliverable": false,
+   "located": true,
+   "reason": "适用凭据缺失或无法读取，不能用其他范围的凭据替代",
+   "recomputed": false,
+   "status": "question"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "A55"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "A55": "南区回执 B36，北区回执 B28。以负责验收的部门为准。本次项目归南区。"
+     },
+     "opened": [
+      "A55"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "A55": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/4254e99e54.txt",
+      "sha256": "0a0e4c3cdb8f1fdc5b062bf6fb60ef03df3a92665602578bc328fdeaffe0e1aa"
+     }
+    },
+    "tool_ms": 0.058
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "B36"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {
+      "B36": "missing"
+     },
+     "notes": {},
+     "opened": [
+      "A55"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.018
+   },
+   {
+    "action": "ask",
+    "actor": "local",
+    "args": {
+     "issue": "missing",
+     "refs": [
+      "B36"
+     ],
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.124
+   }
+  ],
+  "goal": "acceptance",
+  "initial": {
+   "directory": {
+    "A55": [
+     "acceptance",
+     "order",
+     95
+    ],
+    "B28": [
+     "acceptance",
+     "receipt",
+     56
+    ],
+    "B36": [
+     "acceptance",
+     "receipt",
+     20
+    ],
+    "T269": [
+     "acceptance",
+     "review",
+     28
+    ],
+    "T406": [
+     "acceptance",
+     "annex",
+     36
+    ],
+    "T422": [
+     "acceptance",
+     "memo",
+     20
+    ],
+    "T495": [
+     "acceptance",
+     "record",
+     12
+    ],
+    "T532": [
+     "acceptance",
+     "record",
+     52
+    ],
+    "T601": [
+     "acceptance",
+     "log",
+     4
+    ],
+    "T794": [
+     "acceptance",
+     "log",
+     44
+    ]
+   },
+   "goal": "acceptance",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "A55"
+   ]
+  ],
+  "measured": {},
+  "model_input": null,
+  "opened": [
+   "A55"
+  ],
+  "question": "请补交 B36。适用凭据缺失或无法读取，不能用其他范围的凭据替代。",
+  "remaining": {
+   "documents": 2,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

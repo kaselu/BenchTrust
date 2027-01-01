@@ -167,7 +167,7 @@ def threshold(text,before,candidate,measured,f):
     f.reason="满足换版条件" if passed else "换版条件未满足，保留原批次"
     return f
 
-def assess(b,scope):
+def original_assessment(b,scope):
     """Check the closure of the relevant claim using existing observations only."""
     v=b.v
     f=Finding()
@@ -263,3 +263,11 @@ def assess(b,scope):
         f.reason="撤销后已有有效复签" if reinstated else ("主签批与适用凭据支持该运行" if docs else "主签批可独立确定当前运行")
     f.status="supported"
     return f
+
+
+def assess(b,scope):
+    """Assess observed evidence using the contract of the supplied board."""
+    if not getattr(b,"review_current",False):
+        return original_assessment(b,scope)
+    from .evidence_links import evaluate
+    return evaluate(b,scope)

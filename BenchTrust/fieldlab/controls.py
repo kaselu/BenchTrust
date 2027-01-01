@@ -18,12 +18,12 @@ def fixed(b):
 
 def local_rank(b,scope):
     """Local policy uses the same evidence requirements as the submission check."""
-    from .authority import assess
+    from .authority import original_assessment as assess
     proof=assess(b,scope)
     return [k for k in proof.need if k not in b.v.opened and k not in b.v.absent]
 
 def local(b,scope):
-    from .authority import assess
+    from .authority import original_assessment as assess
     b.actor="local"
     if scope not in SCOPES:
         b.step("ask",dict(scope="unknown",issue="scope",refs=[]))

@@ -1,0 +1,444 @@
+{
+ "arm": "C",
+ "digest": "606118f1d9fa71513493844f8e854e51248fd48baddcb7130e6d5b484bc355f1",
+ "elapsed_ms": 2164.599,
+ "limited": true,
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "A12",
+    "D87"
+   ],
+   "counts": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R4",
+   "scope": "acceptance"
+  },
+  "archive": "677cedb929aae8e0356a9584fe13e3b0e04746aaf27962db078e4e61bb9a6a89",
+  "assessment": {
+   "actor": "model",
+   "applicability": "confirmed",
+   "comparison": null,
+   "deliverable": true,
+   "located": true,
+   "reason": "主签批与适用凭据支持该运行",
+   "recomputed": true,
+   "status": "delivery"
+  },
+  "bindings": {
+   "R4": {
+    "paths": [
+     "archive/b478d1954d.csv",
+     "archive/c21a761d91.csv"
+    ],
+    "sha256": [
+     "31f4730df5bec2cb365736ecac75f719fde77cca5526b9b02e6b0f8eb478ddcc",
+     "07b27f9604063ea98a245c800810e895e8e80c689ad73c0d87fdc360b01121b4"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "A12"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "A12": "临时按 R9 交付。北区回执 D56，南区回执 D87。最终以负责验收的区域回执为准。海港冷库归南区。本次装机位于海港冷库。"
+     },
+     "opened": [
+      "A12"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000657012,
+    "sources": {
+     "A12": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/ddf7927c34.txt",
+      "sha256": "4d228059d4ff38076c6e0523f40bd41d87f7677a1d5a21c648a59eebeafafb09"
+     }
+    },
+    "tool_ms": 0.142
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "北区回执 D56，南区回执 D87。最终以负责验收的区域回执为准。",
+     "docs": [
+      "D87"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "follow_reference",
+     "relation": "alternative"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "cited_clause": "北区回执 D56，南区回执 D87。最终以负责验收的区域回执为准。",
+     "issues": {},
+     "notes": {
+      "D87": "双方已签收，最终采用 R4。"
+     },
+     "opened": [
+      "A12",
+      "D87"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5,
+     "your_selected_branch": [
+      "D87"
+     ]
+    },
+    "request": 2,
+    "request_usd": 0.000280596,
+    "sources": {
+     "D87": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/fca863cca3.txt",
+      "sha256": "32947b2b3852bd73657c03d43bae4ad37159b81f69c0efe18bece1146fe4f0f0"
+     }
+    },
+    "tool_ms": 0.127
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "A12",
+      "D87"
+     ],
+     "decision": "双方已签收，最终采用 R4。",
+     "effect": "signed",
+     "run": "R4",
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 2
+     },
+     "turns_left": 4,
+     "verified": {
+      "correct": 16,
+      "exact_percent": "64",
+      "n": 25,
+      "percent": 64.0
+     }
+    },
+    "request": 3,
+    "request_usd": 0.000238032,
+    "sources": {},
+    "tool_ms": 0.705
+   }
+  ],
+  "goal": "acceptance",
+  "initial": {
+   "directory": {
+    "A12": [
+     "acceptance",
+     "order",
+     105
+    ],
+    "D56": [
+     "acceptance",
+     "seal",
+     52
+    ],
+    "D87": [
+     "acceptance",
+     "receipt",
+     23
+    ],
+    "T296": [
+     "acceptance",
+     "log",
+     44
+    ],
+    "T354": [
+     "acceptance",
+     "record",
+     52
+    ],
+    "T395": [
+     "acceptance",
+     "review",
+     28
+    ],
+    "T518": [
+     "acceptance",
+     "annex",
+     36
+    ],
+    "T654": [
+     "acceptance",
+     "log",
+     4
+    ],
+    "T665": [
+     "acceptance",
+     "memo",
+     20
+    ],
+    "T731": [
+     "acceptance",
+     "record",
+     12
+    ]
+   },
+   "goal": "acceptance",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "A12"
+   ],
+   [
+    "document",
+    "D87"
+   ],
+   [
+    "table_hash",
+    "archive/2af0d2a201.csv"
+   ],
+   [
+    "table_hash",
+    "archive/b478d1954d.csv"
+   ],
+   [
+    "table_hash",
+    "archive/c21a761d91.csv"
+   ],
+   [
+    "table_hash",
+    "archive/c91e6db9ed.csv"
+   ],
+   [
+    "measure",
+    "R4"
+   ]
+  ],
+  "measured": {
+   "R4": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "A12": [
+     "acceptance",
+     "order",
+     105
+    ],
+    "D56": [
+     "acceptance",
+     "seal",
+     52
+    ],
+    "D87": [
+     "acceptance",
+     "receipt",
+     23
+    ],
+    "T296": [
+     "acceptance",
+     "log",
+     44
+    ],
+    "T354": [
+     "acceptance",
+     "record",
+     52
+    ],
+    "T395": [
+     "acceptance",
+     "review",
+     28
+    ],
+    "T518": [
+     "acceptance",
+     "annex",
+     36
+    ],
+    "T654": [
+     "acceptance",
+     "log",
+     4
+    ],
+    "T665": [
+     "acceptance",
+     "memo",
+     20
+    ],
+    "T731": [
+     "acceptance",
+     "record",
+     12
+    ]
+   },
+   "goal": "acceptance",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "acceptance"
+  },
+  "opened": [
+   "A12",
+   "D87"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 2
+  },
+  "revision": "B40",
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 7040,
+  "cache_miss": 2218,
+  "completion_tokens": 390,
+  "estimated_usd": 0.00117564,
+  "failure": null,
+  "known_usd": 0.00117564,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.088,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 2162.67,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 9258,
+  "reasoning_tokens": 0,
+  "requests": 3,
+  "session_known_usd": 0.00974772,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 1152,
+    "cache_miss": 1699,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000657012,
+    "ms": 653.21,
+    "prompt_tokens": 2851,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2816,
+    "cache_miss": 259,
+    "completion_tokens": 155,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000280596,
+    "ms": 871.0,
+    "prompt_tokens": 3075,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 3072,
+    "cache_miss": 260,
+    "completion_tokens": 118,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000238032,
+    "ms": 626.27,
+    "prompt_tokens": 3332,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

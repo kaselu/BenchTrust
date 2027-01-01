@@ -1,0 +1,235 @@
+{
+ "arm": "A",
+ "digest": "b8941ea2b77febffeee9c9d6bdb1d17cc7fccdc4951a983ce83468e0a5d6d1f0",
+ "elapsed_ms": 0.534,
+ "limited": true,
+ "result": {
+  "actor": null,
+  "answer": null,
+  "archive": "c431053dd3dafab69ffae10d2831320d4473d72742bb926efcda5e2b3d3d9538",
+  "assessment": {
+   "actor": null,
+   "applicability": "pending",
+   "comparison": null,
+   "deliverable": false,
+   "located": false,
+   "reason": "尚无可确认的有效授权",
+   "recomputed": false,
+   "status": "incomplete"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "M31"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "M31": "原拟发布 R9。最终以评审签字单 F86 为准。"
+     },
+     "opened": [
+      "M31"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "M31": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/064f747a2f.txt",
+      "sha256": "5badf1a291e052036cf33fc8dd6190e3813c361761b7a509cc0b2a4340d88d80"
+     }
+    },
+    "tool_ms": 0.052
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "F86"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "F86": "评审会明确否决 R9，本案尚未批准，没有其他有效签批。"
+     },
+     "opened": [
+      "M31",
+      "F86"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "F86": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/d1a25c9a18.txt",
+      "sha256": "7787b046c0ce90851683218c31f4425413433166cde3120bb53c48590370065e"
+     }
+    },
+    "tool_ms": 0.062
+   },
+   {
+    "action": "stop",
+    "actor": "local",
+    "args": {
+     "reason": "uncertain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "stopped": true,
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.015
+   }
+  ],
+  "goal": "release",
+  "initial": {
+   "directory": {
+    "F86": [
+     "release",
+     "review",
+     55
+    ],
+    "M31": [
+     "release",
+     "order",
+     121
+    ],
+    "T201": [
+     "release",
+     "log",
+     4
+    ],
+    "T217": [
+     "release",
+     "record",
+     12
+    ],
+    "T277": [
+     "release",
+     "review",
+     28
+    ],
+    "T400": [
+     "release",
+     "log",
+     44
+    ],
+    "T616": [
+     "release",
+     "annex",
+     36
+    ],
+    "T627": [
+     "release",
+     "memo",
+     20
+    ],
+    "T632": [
+     "release",
+     "memo",
+     60
+    ],
+    "T832": [
+     "release",
+     "record",
+     52
+    ]
+   },
+   "goal": "release",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "M31"
+   ],
+   [
+    "document",
+    "F86"
+   ]
+  ],
+  "measured": {},
+  "model_input": null,
+  "opened": [
+   "M31",
+   "F86"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "release",
+  "stopped": true
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

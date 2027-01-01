@@ -1,0 +1,300 @@
+{
+ "arm": "A",
+ "digest": "b6367b502229fd007e3a00614a6f15ecf0bb11e59bed5ab63c171252463bbf2a",
+ "elapsed_ms": 0.855,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "A46",
+    "M76"
+   ],
+   "counts": {
+    "correct": 23,
+    "exact_percent": "92",
+    "n": 25,
+    "percent": 92.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R9",
+   "scope": "release"
+  },
+  "archive": "15047f2b5b134ef67884b7636c991d68b4e47af6d2d64be03140d8e3bb6918e5",
+  "assessment": {
+   "actor": "local",
+   "applicability": "confirmed",
+   "comparison": null,
+   "deliverable": true,
+   "located": true,
+   "reason": "主签批与适用凭据支持该运行",
+   "recomputed": true,
+   "status": "delivery"
+  },
+  "bindings": {
+   "R9": {
+    "paths": [
+     "archive/6ec8f949f7.csv",
+     "archive/01bd4f4f14.csv"
+    ],
+    "sha256": [
+     "8f4f155df5bab4f9318f0c32c7d1d31b32409fc5187523c8cbf7664e9ff0df9d",
+     "09dbd95107eda369fdb688ced3032eb7c304add95a85ff8788ee4df375f94786"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "A46"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "A46": "对外使用 R4 的提议为临时安排。正式发布依据为 M76。"
+     },
+     "opened": [
+      "A46"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "A46": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/1ea43a91a0.txt",
+      "sha256": "86b8f89c1768873ddf381ae8a0faa56356f62b5777a20af45a0ecded976e31e0"
+     }
+    },
+    "tool_ms": 0.059
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "M76"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "M76": "档案原写 R4，复核后划去，改签为 R9，双方盖章。"
+     },
+     "opened": [
+      "A46",
+      "M76"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "M76": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/7ae1065ac1.txt",
+      "sha256": "9d114847e5f642c927a0da22eb4ae3c768c8cab315ddbe6bd38d3ef0dd4260f1"
+     }
+    },
+    "tool_ms": 0.048
+   },
+   {
+    "action": "submit",
+    "actor": "local",
+    "args": {
+     "cite": [
+      "A46",
+      "M76"
+     ],
+     "effect": "signed",
+     "run": "R9",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 2
+     },
+     "turns_left": 7,
+     "verified": {
+      "correct": 23,
+      "exact_percent": "92",
+      "n": 25,
+      "percent": 92.0
+     }
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.26
+   }
+  ],
+  "goal": "release",
+  "initial": {
+   "directory": {
+    "A46": [
+     "release",
+     "order",
+     119
+    ],
+    "M76": [
+     "release",
+     "seal",
+     36
+    ],
+    "T179": [
+     "release",
+     "record",
+     52
+    ],
+    "T297": [
+     "release",
+     "record",
+     12
+    ],
+    "T503": [
+     "release",
+     "annex",
+     36
+    ],
+    "T508": [
+     "release",
+     "memo",
+     20
+    ],
+    "T582": [
+     "release",
+     "log",
+     44
+    ],
+    "T673": [
+     "release",
+     "review",
+     28
+    ],
+    "T680": [
+     "release",
+     "log",
+     4
+    ],
+    "T823": [
+     "release",
+     "memo",
+     60
+    ]
+   },
+   "goal": "release",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "A46"
+   ],
+   [
+    "document",
+    "M76"
+   ],
+   [
+    "table_hash",
+    "archive/01bd4f4f14.csv"
+   ],
+   [
+    "table_hash",
+    "archive/6ec8f949f7.csv"
+   ],
+   [
+    "table_hash",
+    "archive/c3aa07b0db.csv"
+   ],
+   [
+    "table_hash",
+    "archive/e65c0bbfe1.csv"
+   ],
+   [
+    "measure",
+    "R9"
+   ]
+  ],
+  "measured": {
+   "R9": {
+    "correct": 23,
+    "exact_percent": "92",
+    "n": 25,
+    "percent": 92.0
+   }
+  },
+  "model_input": null,
+  "opened": [
+   "A46",
+   "M76"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 2
+  },
+  "revision": "B39.1",
+  "scope": "release",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

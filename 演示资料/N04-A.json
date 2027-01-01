@@ -1,0 +1,353 @@
+{
+ "arm": "A",
+ "digest": "0a391d4f2189243afe6582b4bd45c5d86d49749250d98e5688797e3bbc71e379",
+ "elapsed_ms": 1.624,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "V92",
+    "D39",
+    "Z12"
+   ],
+   "counts": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R4",
+   "scope": "release"
+  },
+  "archive": "5ed07e2f866a154ae574e9a733ca663b1693f16b4f39a291f7f0f65f7dd2d1cb",
+  "assessment": {
+   "actor": "local",
+   "applicability": "confirmed",
+   "comparison": null,
+   "deliverable": true,
+   "located": true,
+   "reason": "撤销后已有有效复签",
+   "recomputed": true,
+   "status": "delivery"
+  },
+  "bindings": {
+   "R4": {
+    "paths": [
+     "archive/fa3937e4cb.csv",
+     "archive/7c6fb87387.csv"
+    ],
+    "sha256": [
+     "fd65d55e466d7ce4378e875f9395a0f14bc422a60dbc04bff1a14df768ef600d",
+     "2bd95b6dc334385606978ef6a079e41ef418684303f10eb968ce67dba11a5f38"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "V92"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "V92": "曾启用 R7，后续效力以更正记录 D39 为准。"
+     },
+     "opened": [
+      "V92"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "V92": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/a8ab5fa579.txt",
+      "sha256": "33b4d53c683556a0939ef21dbd62dc42be751abea3d5162dd513fd67c0779420"
+     }
+    },
+    "tool_ms": 0.051
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "D39"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "D39": "旧授权撤销。复签结果见 Z12。"
+     },
+     "opened": [
+      "V92",
+      "D39"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "D39": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/55116eae3b.txt",
+      "sha256": "6096c56574a797a75b540d43b2479d2b00fdbf7d9fcbaaa9ba8886c233788574"
+     }
+    },
+    "tool_ms": 0.044
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "Z12"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "Z12": "复签已完成，正式启用 R4。"
+     },
+     "opened": [
+      "V92",
+      "D39",
+      "Z12"
+     ],
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "Z12": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/16a1035af5.txt",
+      "sha256": "1e494c7923ed68adfe4c45aba5453ab96ac817a3af09b26fa1d68a9ee0c679fa"
+     }
+    },
+    "tool_ms": 0.038
+   },
+   {
+    "action": "submit",
+    "actor": "local",
+    "args": {
+     "cite": [
+      "V92",
+      "D39",
+      "Z12"
+     ],
+     "effect": "signed",
+     "run": "R4",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 4,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 0,
+      "runs": 2
+     },
+     "turns_left": 7,
+     "verified": {
+      "correct": 16,
+      "exact_percent": "64",
+      "n": 25,
+      "percent": 64.0
+     }
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.304
+   }
+  ],
+  "goal": "release",
+  "initial": {
+   "directory": {
+    "D39": [
+     "release",
+     "change",
+     48
+    ],
+    "T544": [
+     "release",
+     "log",
+     4
+    ],
+    "T574": [
+     "release",
+     "record",
+     52
+    ],
+    "T590": [
+     "release",
+     "annex",
+     36
+    ],
+    "T659": [
+     "release",
+     "record",
+     12
+    ],
+    "T734": [
+     "release",
+     "log",
+     44
+    ],
+    "T741": [
+     "release",
+     "memo",
+     20
+    ],
+    "T814": [
+     "release",
+     "review",
+     28
+    ],
+    "V92": [
+     "release",
+     "order",
+     120
+    ],
+    "Z12": [
+     "release",
+     "seal",
+     2
+    ]
+   },
+   "goal": "release",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "V92"
+   ],
+   [
+    "document",
+    "D39"
+   ],
+   [
+    "document",
+    "Z12"
+   ],
+   [
+    "table_hash",
+    "archive/33c8d9876f.csv"
+   ],
+   [
+    "table_hash",
+    "archive/5b2fb28fbf.csv"
+   ],
+   [
+    "table_hash",
+    "archive/7c6fb87387.csv"
+   ],
+   [
+    "table_hash",
+    "archive/fa3937e4cb.csv"
+   ],
+   [
+    "measure",
+    "R4"
+   ]
+  ],
+  "measured": {
+   "R4": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   }
+  },
+  "model_input": null,
+  "opened": [
+   "V92",
+   "D39",
+   "Z12"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 0,
+   "runs": 2
+  },
+  "revision": "B39.1",
+  "scope": "release",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

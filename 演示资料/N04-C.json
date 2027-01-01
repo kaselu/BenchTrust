@@ -1,0 +1,600 @@
+{
+ "arm": "C",
+ "digest": "e81895047c6bb6f4683d09ac3d624dd9b19836fbf317a78884a7e2e2b7abb177",
+ "elapsed_ms": 4346.25,
+ "limited": true,
+ "result": {
+  "actor": "model",
+  "answer": {
+   "cite": [
+    "V92",
+    "D39",
+    "Z12"
+   ],
+   "counts": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   },
+   "effect": "signed",
+   "issue": null,
+   "run": "R4",
+   "scope": "release"
+  },
+  "archive": "5ed07e2f866a154ae574e9a733ca663b1693f16b4f39a291f7f0f65f7dd2d1cb",
+  "assessment": {
+   "actor": "model",
+   "applicability": "confirmed",
+   "comparison": null,
+   "deliverable": true,
+   "located": true,
+   "reason": "撤销后已有有效复签",
+   "recomputed": true,
+   "status": "delivery"
+  },
+  "bindings": {
+   "R4": {
+    "paths": [
+     "archive/fa3937e4cb.csv",
+     "archive/7c6fb87387.csv"
+    ],
+    "sha256": [
+     "fd65d55e466d7ce4378e875f9395a0f14bc422a60dbc04bff1a14df768ef600d",
+     "2bd95b6dc334385606978ef6a079e41ef418684303f10eb968ce67dba11a5f38"
+    ]
+   }
+  },
+  "events": [
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "",
+     "docs": [
+      "V92"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "authority",
+     "relation": "root"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "V92": "曾启用 R7，后续效力以更正记录 D39 为准。"
+     },
+     "opened": [
+      "V92"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 6
+    },
+    "request": 1,
+    "request_usd": 0.000652212,
+    "sources": {
+     "V92": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/a8ab5fa579.txt",
+      "sha256": "33b4d53c683556a0939ef21dbd62dc42be751abea3d5162dd513fd67c0779420"
+     }
+    },
+    "tool_ms": 0.137
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "后续效力以更正记录 D39 为准",
+     "docs": [
+      "D39"
+     ],
+     "fact": "",
+     "prior": "R7",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "cited_clause": "后续效力以更正记录 D39 为准",
+     "issues": {},
+     "notes": {
+      "D39": "旧授权撤销。复签结果见 Z12。"
+     },
+     "opened": [
+      "V92",
+      "D39"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 5
+    },
+    "request": 2,
+    "request_usd": 0.000257496,
+    "sources": {
+     "D39": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/55116eae3b.txt",
+      "sha256": "6096c56574a797a75b540d43b2479d2b00fdbf7d9fcbaaa9ba8886c233788574"
+     }
+    },
+    "tool_ms": 0.138
+   },
+   {
+    "action": "read",
+    "actor": "model",
+    "args": {
+     "clause": "复签结果见 Z12",
+     "docs": [
+      "Z12"
+     ],
+     "fact": "",
+     "prior": "unknown",
+     "reason": "follow_reference",
+     "relation": "chain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "cited_clause": "复签结果见 Z12",
+     "issues": {},
+     "notes": {
+      "Z12": "复签已完成，正式启用 R4。"
+     },
+     "opened": [
+      "V92",
+      "D39",
+      "Z12"
+     ],
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 4
+    },
+    "request": 3,
+    "request_usd": 0.000260364,
+    "sources": {
+     "Z12": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/16a1035af5.txt",
+      "sha256": "1e494c7923ed68adfe4c45aba5453ab96ac817a3af09b26fa1d68a9ee0c679fa"
+     }
+    },
+    "tool_ms": 0.14
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "Z12",
+      "D39"
+     ],
+     "decision": "复签已完成，正式启用 R4。",
+     "effect": "signed",
+     "run": "R4",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 4,
+    "observation": {
+     "error": "incomplete_support",
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "review": "核对提交中是否遗漏决定性文件，或混入与本次无关的引用。",
+     "turns_left": 3
+    },
+    "request": 4,
+    "request_usd": 0.000202068,
+    "sources": {},
+    "tool_ms": 0.078
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "Z12"
+     ],
+     "decision": "复签已完成，正式启用 R4。",
+     "effect": "signed",
+     "run": "R4",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 5,
+    "observation": {
+     "error": "incomplete_support",
+     "remaining": {
+      "documents": 0,
+      "runs": 3
+     },
+     "review": "核对提交中是否遗漏决定性文件，或混入与本次无关的引用。",
+     "turns_left": 2
+    },
+    "request": 5,
+    "request_usd": 0.000214536,
+    "sources": {},
+    "tool_ms": 0.062
+   },
+   {
+    "action": "submit",
+    "actor": "model",
+    "args": {
+     "cite": [
+      "V92",
+      "D39",
+      "Z12"
+     ],
+     "decision": "复签已完成，正式启用 R4。",
+     "effect": "signed",
+     "run": "R4",
+     "scope": "release"
+    },
+    "before": {
+     "documents": 0,
+     "runs": 3
+    },
+    "number": 6,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 0,
+      "runs": 2
+     },
+     "turns_left": 1,
+     "verified": {
+      "correct": 16,
+      "exact_percent": "64",
+      "n": 25,
+      "percent": 64.0
+     }
+    },
+    "request": 6,
+    "request_usd": 0.000240204,
+    "sources": {},
+    "tool_ms": 0.477
+   }
+  ],
+  "goal": "release",
+  "initial": {
+   "directory": {
+    "D39": [
+     "release",
+     "change",
+     48
+    ],
+    "T544": [
+     "release",
+     "log",
+     4
+    ],
+    "T574": [
+     "release",
+     "record",
+     52
+    ],
+    "T590": [
+     "release",
+     "annex",
+     36
+    ],
+    "T659": [
+     "release",
+     "record",
+     12
+    ],
+    "T734": [
+     "release",
+     "log",
+     44
+    ],
+    "T741": [
+     "release",
+     "memo",
+     20
+    ],
+    "T814": [
+     "release",
+     "review",
+     28
+    ],
+    "V92": [
+     "release",
+     "order",
+     120
+    ],
+    "Z12": [
+     "release",
+     "seal",
+     2
+    ]
+   },
+   "goal": "release",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "release"
+  },
+  "io": [
+   [
+    "document",
+    "V92"
+   ],
+   [
+    "document",
+    "D39"
+   ],
+   [
+    "document",
+    "Z12"
+   ],
+   [
+    "table_hash",
+    "archive/33c8d9876f.csv"
+   ],
+   [
+    "table_hash",
+    "archive/5b2fb28fbf.csv"
+   ],
+   [
+    "table_hash",
+    "archive/7c6fb87387.csv"
+   ],
+   [
+    "table_hash",
+    "archive/fa3937e4cb.csv"
+   ],
+   [
+    "measure",
+    "R4"
+   ]
+  ],
+  "measured": {
+   "R4": {
+    "correct": 16,
+    "exact_percent": "64",
+    "n": 25,
+    "percent": 64.0
+   }
+  },
+  "model_input": {
+   "directory": {
+    "D39": [
+     "release",
+     "change",
+     48
+    ],
+    "T544": [
+     "release",
+     "log",
+     4
+    ],
+    "T574": [
+     "release",
+     "record",
+     52
+    ],
+    "T590": [
+     "release",
+     "annex",
+     36
+    ],
+    "T659": [
+     "release",
+     "record",
+     12
+    ],
+    "T734": [
+     "release",
+     "log",
+     44
+    ],
+    "T741": [
+     "release",
+     "memo",
+     20
+    ],
+    "T814": [
+     "release",
+     "review",
+     28
+    ],
+    "V92": [
+     "release",
+     "order",
+     120
+    ],
+    "Z12": [
+     "release",
+     "seal",
+     2
+    ]
+   },
+   "goal": "release",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "release"
+  },
+  "opened": [
+   "V92",
+   "D39",
+   "Z12"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 0,
+   "runs": 2
+  },
+  "revision": "B40",
+  "scope": "release",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 17280,
+  "cache_miss": 2796,
+  "completion_tokens": 737,
+  "estimated_usd": 0.00182688,
+  "failure": null,
+  "known_usd": 0.00182688,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.088,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 4344.18,
+  "phase": "investigate",
+  "policy": "adaptive",
+  "prompt_tokens": 20076,
+  "reasoning_tokens": 0,
+  "requests": 6,
+  "session_known_usd": 0.014133984,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 1152,
+    "cache_miss": 1683,
+    "completion_tokens": 117,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000652212,
+    "ms": 629.14,
+    "prompt_tokens": 2835,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2816,
+    "cache_miss": 214,
+    "completion_tokens": 147,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000257496,
+    "ms": 810.17,
+    "prompt_tokens": 3030,
+    "reasoning_tokens": 0,
+    "request": 2,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 2944,
+    "cache_miss": 309,
+    "completion_tokens": 125,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000260364,
+    "ms": 862.01,
+    "prompt_tokens": 3253,
+    "reasoning_tokens": 0,
+    "request": 3,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 3328,
+    "cache_miss": 143,
+    "completion_tokens": 116,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000202068,
+    "ms": 733.39,
+    "prompt_tokens": 3471,
+    "reasoning_tokens": 0,
+    "request": 4,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 3456,
+    "cache_miss": 198,
+    "completion_tokens": 112,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000214536,
+    "ms": 683.83,
+    "prompt_tokens": 3654,
+    "reasoning_tokens": 0,
+    "request": 5,
+    "stage": "investigate",
+    "tools": 1
+   },
+   {
+    "cache_hit": 3584,
+    "cache_miss": 249,
+    "completion_tokens": 120,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000240204,
+    "ms": 600.06,
+    "prompt_tokens": 3833,
+    "reasoning_tokens": 0,
+    "request": 6,
+    "stage": "investigate",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

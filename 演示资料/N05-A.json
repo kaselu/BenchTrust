@@ -1,0 +1,218 @@
+{
+ "arm": "A",
+ "digest": "ba5c70f01cac41a2b77f37e16052802acc94f530b3b24bd799ec8ff1971abd7d",
+ "elapsed_ms": 0.209,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "U32",
+    "U71"
+   ],
+   "issue": "conflict",
+   "refs": [
+    "U32",
+    "U71"
+   ],
+   "run": null,
+   "scope": "acceptance"
+  },
+  "archive": "f16801130bb4336fab4062cc34604d4986f07122c9f3759c661a916f41b4fb3c",
+  "assessment": {
+   "actor": "local",
+   "applicability": "withheld",
+   "comparison": null,
+   "deliverable": false,
+   "located": true,
+   "reason": "同级签批内容不一致，须由签发方确认有效版本",
+   "recomputed": false,
+   "status": "question"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "U32",
+      "U71"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "U32": "本期只批准 R4。",
+      "U71": "本期只批准 R9。"
+     },
+     "opened": [
+      "U32",
+      "U71"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "U32": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/e83afdf8cf.txt",
+      "sha256": "a8d402f520bd5bbf864d5874d1a070835d5641a4e5a118ffc749ae1428b57e76"
+     },
+     "U71": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/54576a6114.txt",
+      "sha256": "b8dd498f16be6d73a0ac6b18e104a3e30b850fa9f35d62125a9437c91d5ed9f9"
+     }
+    },
+    "tool_ms": 0.075
+   },
+   {
+    "action": "ask",
+    "actor": "local",
+    "args": {
+     "issue": "conflict",
+     "refs": [
+      "U32",
+      "U71"
+     ],
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.054
+   }
+  ],
+  "goal": "acceptance",
+  "initial": {
+   "directory": {
+    "T123": [
+     "acceptance",
+     "record",
+     12
+    ],
+    "T224": [
+     "acceptance",
+     "annex",
+     36
+    ],
+    "T375": [
+     "acceptance",
+     "record",
+     52
+    ],
+    "T433": [
+     "acceptance",
+     "memo",
+     20
+    ],
+    "T460": [
+     "acceptance",
+     "review",
+     28
+    ],
+    "T606": [
+     "acceptance",
+     "memo",
+     60
+    ],
+    "T704": [
+     "acceptance",
+     "log",
+     4
+    ],
+    "T861": [
+     "acceptance",
+     "log",
+     44
+    ],
+    "U32": [
+     "acceptance",
+     "order",
+     99
+    ],
+    "U71": [
+     "acceptance",
+     "order",
+     99
+    ]
+   },
+   "goal": "acceptance",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "U32"
+   ],
+   [
+    "document",
+    "U71"
+   ]
+  ],
+  "measured": {},
+  "model_input": null,
+  "opened": [
+   "U32",
+   "U71"
+  ],
+  "question": "U32、U71　同级签批内容不一致，须由签发方确认有效版本。",
+  "remaining": {
+   "documents": 1,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

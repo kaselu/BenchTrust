@@ -1,0 +1,235 @@
+{
+ "arm": "A",
+ "digest": "e3d4fcf376dd56166a3386310299ca6f0d206e22a2ba393c860f8d7c4192fab2",
+ "elapsed_ms": 0.309,
+ "limited": true,
+ "result": {
+  "actor": null,
+  "answer": null,
+  "archive": "0f5a911d2ed08a0111eb0378e550985023bd2eb297b1519f311176bcc25a1ca9",
+  "assessment": {
+   "actor": null,
+   "applicability": "pending",
+   "comparison": null,
+   "deliverable": false,
+   "located": false,
+   "reason": "条件尚待核实，请补充已生效的批准或签署记录",
+   "recomputed": false,
+   "status": "incomplete"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "H72"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "H72": "暂行登记 R4。最终以交付凭据 RQ31 为准。"
+     },
+     "opened": [
+      "H72"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "H72": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/5ab69a3025.txt",
+      "sha256": "75d26fa454a1e38dcc9b22083399e85cebb5e7d3e05cb0c960984480c31c4c05"
+     }
+    },
+    "tool_ms": 0.052
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "RQ31"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "RQ31": "申请改用 R7，尚待客户签字。"
+     },
+     "opened": [
+      "H72",
+      "RQ31"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "RQ31": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/1d9246bc86.txt",
+      "sha256": "2f602ba1844f10c329dc602a7b37f6c8e820b8f7ef3d2746b433df5052400529"
+     }
+    },
+    "tool_ms": 0.042
+   },
+   {
+    "action": "stop",
+    "actor": "local",
+    "args": {
+     "reason": "uncertain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "stopped": true,
+     "turns_left": 7
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.012
+   }
+  ],
+  "goal": "acceptance",
+  "initial": {
+   "directory": {
+    "H72": [
+     "acceptance",
+     "order",
+     114
+    ],
+    "RQ31": [
+     "acceptance",
+     "receipt",
+     62
+    ],
+    "T134": [
+     "acceptance",
+     "log",
+     44
+    ],
+    "T160": [
+     "acceptance",
+     "memo",
+     60
+    ],
+    "T205": [
+     "acceptance",
+     "annex",
+     36
+    ],
+    "T333": [
+     "acceptance",
+     "log",
+     4
+    ],
+    "T356": [
+     "acceptance",
+     "review",
+     28
+    ],
+    "T496": [
+     "acceptance",
+     "memo",
+     20
+    ],
+    "T572": [
+     "acceptance",
+     "record",
+     12
+    ],
+    "T622": [
+     "acceptance",
+     "record",
+     52
+    ]
+   },
+   "goal": "acceptance",
+   "next_tool": "investigate",
+   "remaining": {
+    "documents": 3,
+    "runs": 3
+   },
+   "runs": [
+    "R4",
+    "R7",
+    "R9"
+   ],
+   "scope": "acceptance"
+  },
+  "io": [
+   [
+    "document",
+    "H72"
+   ],
+   [
+    "document",
+    "RQ31"
+   ]
+  ],
+  "measured": {},
+  "model_input": null,
+  "opened": [
+   "H72",
+   "RQ31"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "acceptance",
+  "stopped": true
+ },
+ "share_goal": false,
+ "share_notes": false,
+ "usage": {
+  "failure": null,
+  "ms": 0,
+  "requests": 0
+ }
+}

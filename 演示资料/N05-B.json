@@ -1,0 +1,225 @@
+{
+ "arm": "B",
+ "digest": "01de5098aaefd18494058301f7e603b66f7478fa5963c0bde5b138d00621979a",
+ "elapsed_ms": 376.554,
+ "limited": true,
+ "result": {
+  "actor": "local",
+  "answer": {
+   "cite": [
+    "U32",
+    "U71"
+   ],
+   "issue": "conflict",
+   "refs": [
+    "U32",
+    "U71"
+   ],
+   "run": null,
+   "scope": "acceptance"
+  },
+  "archive": "f16801130bb4336fab4062cc34604d4986f07122c9f3759c661a916f41b4fb3c",
+  "assessment": {
+   "actor": "local",
+   "applicability": "withheld",
+   "comparison": null,
+   "deliverable": false,
+   "located": true,
+   "reason": "同级签批内容不一致，须由签发方确认有效版本",
+   "recomputed": false,
+   "status": "question"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "identify",
+    "actor": "model",
+    "args": {
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "remaining": {
+      "documents": 3,
+      "runs": 3
+     },
+     "scope": "acceptance",
+     "turns_left": 0
+    },
+    "request": 1,
+    "request_usd": 0.000111768,
+    "sources": {},
+    "tool_ms": 0.033
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "U32",
+      "U71"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "U32": "本期只批准 R4。",
+      "U71": "本期只批准 R9。"
+     },
+     "opened": [
+      "U32",
+      "U71"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 0
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "U32": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/e83afdf8cf.txt",
+      "sha256": "a8d402f520bd5bbf864d5874d1a070835d5641a4e5a118ffc749ae1428b57e76"
+     },
+     "U71": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/54576a6114.txt",
+      "sha256": "b8dd498f16be6d73a0ac6b18e104a3e30b850fa9f35d62125a9437c91d5ed9f9"
+     }
+    },
+    "tool_ms": 0.178
+   },
+   {
+    "action": "ask",
+    "actor": "local",
+    "args": {
+     "issue": "conflict",
+     "refs": [
+      "U32",
+      "U71"
+     ],
+     "scope": "acceptance"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "accepted": true,
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "turns_left": 0
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.071
+   }
+  ],
+  "goal": "acceptance",
+  "initial": {
+   "goal": "acceptance",
+   "next_tool": "identify"
+  },
+  "io": [
+   [
+    "document",
+    "U32"
+   ],
+   [
+    "document",
+    "U71"
+   ]
+  ],
+  "measured": {},
+  "model_input": {
+   "goal": "acceptance",
+   "next_tool": "identify"
+  },
+  "opened": [
+   "U32",
+   "U71"
+  ],
+  "question": "U32、U71　同级签批内容不一致，须由签发方确认有效版本。",
+  "remaining": {
+   "documents": 1,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "acceptance",
+  "stopped": false
+ },
+ "share_goal": false,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 128,
+  "cache_miss": 218,
+  "completion_tokens": 38,
+  "estimated_usd": 0.000111768,
+  "failure": null,
+  "known_usd": 0.000111768,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.088,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 374.23,
+  "phase": "identify",
+  "policy": "adaptive",
+  "prompt_tokens": 346,
+  "reasoning_tokens": 0,
+  "requests": 1,
+  "session_known_usd": 0.014245752,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 128,
+    "cache_miss": 218,
+    "completion_tokens": 38,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000111768,
+    "ms": 369.48,
+    "prompt_tokens": 346,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "identify",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}

@@ -156,7 +156,8 @@ class B38Board:
         if any(v.docs[k]["scope"] not in ("all",scope) for k in cited):
             return "scope_mismatch"
         if len(heads)>1 and len({v.opened[k] for k in heads})>1:
-            return "parallel_authorities"
+            if not getattr(self,"review_current",False) or assess(self,scope).status!="supported":
+                return "parallel_authorities"
         if any(v.docs[k]["role"]=="order" and k not in chain for k in cited):
             return "superseded_authority"
         # Exclude disconnected citations. A pending referral needs at least
@@ -231,7 +232,7 @@ class B38Board:
             if p.get("clause"):obs["cited_clause"]=p["clause"]
             if p.get("relation")=="alternative":obs["your_selected_branch"]=p["docs"]
 
-        obs["turns_left"]={"B":1,"E":1,"F":2}.get(self.mode,7)-sum(e["actor"]=="model" for e in self.events)-int(self.actor=="model")
+        obs["turns_left"]={"B":1,"E":1,"F":2}.get(self.mode,getattr(self,"request_cap",7))-sum(e["actor"]=="model" for e in self.events)-int(self.actor=="model")
         usage=self.model_stats.get("steps",[])
         event=dict(number=len(self.events)+1,actor=self.actor,action=action,args=p,observation=obs,
                    before=before,sources={k:self.v.sources[k] for k in obs.get("notes",{})},
@@ -248,7 +249,7 @@ class B38Board:
             a=self.answer
             which="、".join(a.get("refs",[])) or a.get("run") or ""
             question=which+" "+{"missing":"请补交被引用但缺失的材料。","conflict":"这几份同级材料互相冲突，请确认哪份有效并提供签署更正。",
-              "period":"请确认目标适用的时间范围。","scope":"请说明目标是发布、验收还是回归。",
+              "clarification":"待用户确认。","period":"请确认目标适用的时间范围。","scope":"请说明目标是发布、验收还是回归。",
               "no_authority":"请提供目标用途下的有效授权。","files":"请补交与运行指纹一致的缺表。","rows":"请核对重复、缺失或无法配对的样本。"}[a["issue"]]
         return dict(archive=self.v.archive,goal=self.goal,scope=self.scope,answer=self.answer,question=question,
                     events=self.events,stopped=self.stopped,actor=self.events[-1]["actor"] if self.answer else None,
@@ -256,8 +257,9 @@ class B38Board:
                     initial=self.initial,model_input=self.model_input,io=self.v.io,remaining=self.v.left())
 
 from .authority import assess
+from .qualifications import gap_matches, quote_risk
 
-class Board(B38Board):
+class VerifiedBoard(B38Board):
     """B39 candidate. The evidence checker never calls read or compute."""
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
@@ -310,10 +312,240 @@ class Board(B38Board):
         if not a and self.stopped:r["question"]=None
         return r
 
+LIVE_GUIDE = GUIDE + """
+6. 提交时先在 decision 逐字摘录确认最终选择的原文，再据此填写 run。保留生效动词及其测试代号。优先引用实际确认该批次的签字句，而非主文件里指向附件的条款。条件换版则引用门槛原句。主签批仅暂用或试用的编号不能覆盖正式确认。否决、待签、草案不等于批准。
+7. 读到撤销记录，继续核对是否有明确的接替文件。没有接替时，ask no_authority 同时列出原授权和撤销文件。若已查完有效分支，现有文件明确拒绝、尚待签字，或确实缺适用范围，使用 clarify 指出具体文书、原句与待确认的事项。已批准的分支不要追问；不得将单纯待批或否决报为时间不明、缺件或同级矛盾。
+8. 若提交被驳回，回看手中原文，分别检查本次适用对象、确认权和被取代的旧决定。更正错误选择或漏引证据。驳回本身不代表材料冲突。最后一回合留下提交、追问或停止。
+9. 初始输入中的 directory 已是全部文书的目录。首轮直接 read 当前用途最高序号的主签批，不要 catalog，不查旧批复。只沿本次适用分支继续读。返回 issues 中 missing 即确认文书缺失，请求补交该文件，不能换到另一分支。"""
+
+_LIVE_REVIEW = {
+    "claim_not_supported":"拟提交的测试与所引证据不符。复核临时与最终决定、适用对象和更正原文。",
+    "incomplete_support":"核对提交中是否遗漏决定性文件，或混入与本次无关的引用。",
+    "question_sources_not_supported":"所列材料未证实该追问。区分待补材料、已被替代的旧决定和同级冲突。",
+    "authorization_not_established":"已读证据尚不足以证明授权。检查否定语句、待满足的前提和生效范围。",
+    "quote_not_observed":"请核对引用原文。正式签认或更正时，须逐字引用包含最终测试编号和决定措辞的原句。"
+}
+
+class RecordedBoard40(VerifiedBoard):
+    """Only the multi-turn model gets the new contract. Legacy logs keep their original schema."""
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        if self.mode=="C":
+            self.prompt=LIVE_GUIDE
+            self.descriptions.update(
+                catalog="目录已在输入中。仅用于复查已读文号的引用，首次选择直接读取主签批。",
+                clarify="已有文书明确否决、待确认或适用条件仍不明确时，引用造成疑问的原句并指定用户要补充的事项。不出具数值。",
+                read="只补查当前条件所缺的文书。若适用确认已齐，请直接提交。",
+                submit="用所引文件中的决定性原句确认生效测试，自动核算。临时值与正式确认不同时，核对效力。",
+                ask="确实缺失、已撤销无接替、同效力冲突才向用户提问；逐一指定必要凭据。")
+
+    def tool_schema(self,action):
+        if self.mode=="C" and action=="clarify":
+            fields=dict(scope=enum([self.scope] if self.scope in SCOPES else list(SCOPES)),
+                        source=enum(sorted(self.v.docs)),
+                        excerpt=dict(type="string",minLength=3,maxLength=96,
+                                     description="引发疑问的原文连续片段，不改写，不添加说明。"),
+                        gap=enum(["approval","effective_date","applicable_object","prerequisite"]))
+            return dict(type="object",properties=fields,required=list(fields),additionalProperties=False)
+        schema=super().tool_schema(action)
+        if self.mode=="C" and action=="read":
+            props=schema["properties"]
+            props["fact"]={**props["fact"],"description":"追查附件时，摘录本次对象或适用条件原文。首次读取留空。"}
+            props["clause"]={**props["clause"],"description":"指向本次目标文书的具体原文，含文号。首次留空。"}
+        if self.mode=="C" and action=="submit":
+            quote=dict(type="string",minLength=2,maxLength=96,
+                       description="引用材料中确认批次或设置条件的一段连续原文。保留编号和决定措辞。")
+            props={"decision":quote,**schema["properties"]}
+            schema.update(properties=props,required=list(props))
+        return schema
+
+    def sanitize(self,action,params):
+        if self.mode=="C" and action=="clarify" and isinstance(params,dict):
+            props=self.tool_schema(action)["properties"]
+            if params.keys()!=props.keys() or any(
+                not isinstance(params[k],str) or params[k] not in props[k]["enum"]
+                for k in ("source","gap","scope")
+            ):
+                return {}
+            t=params["excerpt"]
+            if not isinstance(t,str) or not 3<=len(t)<=96 or t not in (self.v.opened.get(params["source"]) or ""):
+                return dict(params,excerpt="")
+            return dict(params)
+        if self.mode!="C" or action!="submit" or not isinstance(params,dict):
+            return super().sanitize(action,params)
+        # Only a literal excerpt already returned by a shared read may be copied to traces.
+        text=params.get("decision","")
+        if not isinstance(text,str) or not 2<=len(text)<=96 or not any(
+            text in (v or "") for v in self.v.opened.values()
+        ):
+            text=""
+        clean=dict(params,decision=text)
+        fields=self.tool_schema(action)["properties"]
+        if clean.keys()!=fields.keys():
+            return {}
+        original={k:v for k,v in clean.items() if k!="decision"}
+        if any(not isinstance(v,str) or v not in fields[k]["enum"]
+               for k,v in original.items() if k!="cite"):
+            return {}
+        cites=original["cite"]
+        if not isinstance(cites,list) or not all(type(v)==str and v in self.v.docs for v in cites) or len(set(cites))!=len(cites):
+            return {}
+        return clean
+
+    def act(self,action,p):
+        if self.mode!="C" or self.actor!="model":
+            return super().act(action,p)
+        if action=="clarify":
+            # No inferred answer is exposed. A non-numeric request must come from the
+            # observed, applicable chain and cannot short-circuit an available action.
+            proof=assess(self,p["scope"])
+            if (proof.status!="pending" or proof.need or proof.calculate or not p["excerpt"] or
+                p["source"] not in proof.cite or not self.v.opened.get(p["source"])):
+                return dict(error="question_sources_not_supported",
+                            review=_LIVE_REVIEW["question_sources_not_supported"])
+            self.answer=dict(scope=p["scope"],run=None,issue="clarification",
+                             cite=list(proof.cite),refs=[p["source"]],gap=p["gap"])
+            return dict(accepted=True)
+        if action=="submit":
+            quote=p.get("decision","")
+            if (not quote or not any(quote in (self.v.opened.get(k) or "") for k in p["cite"]) or
+                (p["effect"] in ("signed","revision") and p["run"] not in find_tags(quote))):
+                return dict(error="quote_not_observed",review=_LIVE_REVIEW["quote_not_observed"])
+            p={k:v for k,v in p.items() if k!="decision"}
+        obs=super().act(action,p)
+        if obs.get("error") in _LIVE_REVIEW:
+            obs["review"]=_LIVE_REVIEW[obs["error"]]
+        if action in ("read","compute","catalog") and len(self.events)>=5:
+            obs["budget_note"]="下一次是最后一次决策。请根据已读依据确定结论、必要追问或停止。"
+        return obs
+
+    def result(self):
+        r=super().result()
+        if self.mode!="C":
+            return r
+        r["revision"]="B40"
+        a=self.answer or {}
+        if a.get("issue")=="clarification":
+            msg={"approval":"请提供本次已生效的确认文件，注明最终批准采用哪次测试。",
+                 "effective_date":"请确认本次适用的日期，并提供该期间有效的签批。",
+                 "applicable_object":"请确认本次适用的对象或范围，并提供对应的确认文件。",
+                 "prerequisite":"请补充证明签批所列条件已经满足的材料。"}[a["gap"]]
+            r["question"]=a["refs"][0]+" 原文写明“"+self.events[-1]["args"]["excerpt"]+"”。"+msg
+        if a.get("issue")=="missing":
+            # Make a verified request legible using exact, model-selected contextual excerpts.
+            refs=set(a["refs"])
+            for event in reversed(self.events):
+                p=event["args"]
+                if event["action"]!="read" or not refs.intersection(p.get("docs",[])):
+                    continue
+                clause=p.get("clause","")
+                fact=p.get("fact","")
+                if clause and refs<=find_tags(clause) and any(
+                    clause in (self.v.opened.get(k) or "") for k in a.get("cite",[])
+                ):
+                    context=("本次依据“"+fact+"”。") if fact and fact!=clause else ""
+                    r["question"]=context+"请补交“"+clause+"”所指的确认文件。收到后即可重新核验。"
+                break
+        return r
+
+
+class Board(RecordedBoard40):
+    """Current policy. Keep legacy transcripts on the original verification path."""
+    review_current=True
+
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        if self.mode=="C":
+            self.request_cap=7
+            self.prompt = ("先阅读目录字段。目录中每行依次标明用途、文书角色和序号。"
+                "序号只在同一用途的同类文件内比较。order 表示主签批，memo 是备忘，"
+                "receipt 是回执，annex 是附件，seal 是签章件。文件角色不同，序号大小不能决定谁有权签批。"
+                "在请求额度内自行规划，提交决定或追问也各占一次。\n"+self.prompt)
+            self.prompt += """
+10. 先区分已批准的用途、使用人和期限。收件不等于审批，内部使用不等于对外许可。更正或否决影响的是哪个对象？对于相反措辞逐项核对，不能凭一个词否定其余决定。同级正文措辞不同但有效决定完全一致，不算冲突。
+11. 若条款和附件索引分开，先用本次事实排除不适用分支，再选择索引所指的那份材料。fact 和 clause 分别逐字摘录事实和所用条款。只有具体反证才能推翻原依据。所需签批齐备后就提交。引用错误先从已经读过的正文中更正，不重复读取相同资料。
+12. 必须完整引用决定，不能只引编号。沿用原版说明沿用依据。条件切换引用候选、阈值和对比方式。追问引用确实造成缺口的句子。待签与否决属于审批问题。每轮自检还有没有新的证据缺口，不能用空参数重复试错。"""
+            self.descriptions["read"]="仅为补足事实缺口读取选定的材料。条款和文号分开时可引用对应条款。无需再读已有正文。"
+            self.descriptions["submit"]="引用包含最终决定的原句提交。若有数值条件须先比较并保留完整条件原文。"
+
+    def limit_requests(self,count):
+        """Bind one real investigation to its actual call allowance before the first tool."""
+        require(self.mode=="C" and type(count) is int and 1<=count<=7 and not self.events and
+                self.model_input is None,"请在开始调查前设置 1 至 7 次的调用上限。")
+        self.prompt=self.prompt.replace(f"最多{self.request_cap}次",f"最多{count}次")
+        self.request_cap=count
+        self.initial=deepcopy(self.safe())
+
+    def safe(self):
+        payload=super().safe()
+        if self.mode=="C" and getattr(self,"request_cap",7)<7:
+            payload["request_limit"]=self.request_cap
+        return payload
+
+    def choices(self):
+        if self.mode=="C" and len(self.events)>=self.request_cap:
+            return False
+        return super().choices()
+
+    def tool_schema(self,action):
+        schema=super().tool_schema(action)
+        if self.mode=="C" and action=="read":
+            schema["properties"]["clause"]["description"]="摘录适用条款原文，文号若在另一处索引中，按索引选择。首次留空。"
+        return schema
+
+    def act(self,action,p):
+        live=self.mode=="C" and self.actor=="model"
+        if live and action=="clarify":
+            proof=assess(self,p["scope"])
+            if not gap_matches(self,p,proof):
+                return dict(error="question_sources_not_supported",
+                            review="请核对引用的来源与所问事项是否一致，区分待批准、生效日期、适用对象和附加条件。")
+        if live and action=="submit":
+            proof=assess(self,p["scope"])
+            if proof.status=="supported" and proof.run==p["run"] and set(proof.cite)==set(p["cite"]):
+                risk=quote_risk(self,p,proof)
+                if risk:
+                    return dict(error="quote_not_observed",review=risk)
+        observed=set()
+        if live and action=="read":
+            observed=set().union(*(find_tags(t or "") for t in self.v.opened.values()))
+        out=super().act(action,p)
+        if live and action=="read" and not out.get("error"):
+            if out.get("repeated") and not out.get("notes") and not out.get("issues"):
+                out["review"]="没有取得新的正文。已读原句仍可引用，请核对是否还有明确的证据缺口。"
+            elif len(self.events)>0 and p.get("reason")=="follow_reference" and set(p["docs"])-observed:
+                out["review"]="此前正文没有出现所追查的部分文号，请核对新材料与当前问题的关系。"
+            elif p.get("relation")=="alternative" and (not p.get("fact") or not p.get("clause")):
+                out["review"]="尚未完整引用本次事实和适用条款。请核对前提、索引和决定是不是同一条证据链。"
+        if live and self.request_cap<7 and not self.answer:
+            remaining=self.request_cap-len(self.events)-1
+            if remaining==1:
+                out["budget_note"]="还可作一次决策。请依据已有证据提交、说明具体缺口或停止。不要猜测。"
+            elif remaining==0:
+                out["budget_note"]="本次请求额度已用完，没有继续调用。"
+        if live and out.get("error") and self.events and self.events[-1]["action"]==action and self.events[-1]["args"]==p:
+            out["review"]="相同提交没有补充证据。请重新核对已有原句和依据类型，无法判断时说明缺口或停止。"
+        return out
+
+    def result(self):
+        r=super().result()
+        r["revision"]="B41"
+        if self.mode=="C" and self.request_cap<7:
+            r["request_cap"]=self.request_cap
+        if self.mode=="C" and not self.answer and len(self.events)>=self.request_cap:
+            r["assessment"].update(deliverable=False,status="incomplete",
+                reason="已用完本次允许的 "+str(self.request_cap)+" 次模型请求。已查阅 "+
+                       str(len(self.v.opened))+" 份文件，尚未提交可核验的结论。可查看原文或保存记录，后续核对需重新授权。")
+        return r
+
+
 def run_model(b):
     from benchtrust.jiuwen import SDK_LOCK
     from benchtrust.lineage_sdk import react_review
     require(b.mode=="B" or b.share_notes,"未获正文授权，禁止调用。")
+    if isinstance(b,Board) and b.mode=="C":
+        from benchtrust.meter import settings
+        b.limit_requests(settings()["max_calls"])
     b.model_input=deepcopy(b.safe())
     with SDK_LOCK:
         asyncio.run(react_review(b))
@@ -327,9 +559,18 @@ def evidence(result):
 def replay(raw,report):
     if report["digest"]!=digest({k:v for k,v in report.items() if k!="digest"}):return False
     revision=report["result"].get("revision")
-    if revision not in (None,"B39","B39.1"):return False
-    cls=Board if revision else B38Board
+    if revision not in (None,"B39","B39.1","B40","B41"):return False
+    if revision=="B40" and report["arm"]!="C":return False
+    cls=(Board if revision=="B41" else RecordedBoard40 if revision=="B40"
+         else VerifiedBoard if revision else B38Board)
     b=cls(raw,report["result"]["goal"],report["arm"],report["limited"],report["share_goal"],report["share_notes"])
+    if cls is Board and report["arm"]=="C":
+        cap=report["result"].get("request_cap",7)
+        if type(cap) is not int or not 1<=cap<=7:
+            return False
+        if cap!=report["usage"].get("limits",{}).get("max_calls",7):
+            return False
+        b.limit_requests(cap)
     model_count=0
     if report["arm"] not in ("A","B","C","E","F"):return False
     if type(report["share_goal"])!=bool or type(report["share_notes"])!=bool or type(report["limited"])!=bool:return False

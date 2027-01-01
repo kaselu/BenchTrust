@@ -32,7 +32,7 @@ class Release391(unittest.TestCase):
             raw,r=recorded(case)
             self.assertEqual(r["result"]["revision"],"B39")
             outcomes.append(r["result"]["assessment"]["status"])
-            self.assertEqual(run(raw,r["result"]["scope"])["result"]["revision"],"B39.1")
+            self.assertEqual(run(raw,r["result"]["scope"])["result"]["revision"],"B41")
         self.assertCountEqual(outcomes,["delivery"]*8+["question"]*3+["incomplete"])
 
     def test_mismatch_and_resealed_claim(self):

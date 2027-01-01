@@ -1,0 +1,242 @@
+{
+ "arm": "B",
+ "digest": "322e48acecc0a556d5f6f7f42e90e653f7edeb79e5c0dce5bb833566ae5ea733",
+ "elapsed_ms": 578.639,
+ "limited": true,
+ "result": {
+  "actor": null,
+  "answer": null,
+  "archive": "c431053dd3dafab69ffae10d2831320d4473d72742bb926efcda5e2b3d3d9538",
+  "assessment": {
+   "actor": null,
+   "applicability": "pending",
+   "comparison": null,
+   "deliverable": false,
+   "located": false,
+   "reason": "尚无可确认的有效授权",
+   "recomputed": false,
+   "status": "incomplete"
+  },
+  "bindings": {},
+  "events": [
+   {
+    "action": "identify",
+    "actor": "model",
+    "args": {
+     "scope": "release"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 1,
+    "observation": {
+     "remaining": {
+      "documents": 3,
+      "runs": 3
+     },
+     "scope": "release",
+     "turns_left": 0
+    },
+    "request": 1,
+    "request_usd": 0.000110268,
+    "sources": {},
+    "tool_ms": 0.026
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "M31"
+     ],
+     "prior": "unknown",
+     "reason": "authority"
+    },
+    "before": {
+     "documents": 3,
+     "runs": 3
+    },
+    "number": 2,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "M31": "原拟发布 R9。最终以评审签字单 F86 为准。"
+     },
+     "opened": [
+      "M31"
+     ],
+     "remaining": {
+      "documents": 2,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 0
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "M31": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/064f747a2f.txt",
+      "sha256": "5badf1a291e052036cf33fc8dd6190e3813c361761b7a509cc0b2a4340d88d80"
+     }
+    },
+    "tool_ms": 0.119
+   },
+   {
+    "action": "read",
+    "actor": "local",
+    "args": {
+     "docs": [
+      "F86"
+     ],
+     "prior": "unknown",
+     "reason": "follow_reference"
+    },
+    "before": {
+     "documents": 2,
+     "runs": 3
+    },
+    "number": 3,
+    "observation": {
+     "issues": {},
+     "notes": {
+      "F86": "评审会明确否决 R9，本案尚未批准，没有其他有效签批。"
+     },
+     "opened": [
+      "M31",
+      "F86"
+     ],
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "repeated": [],
+     "turns_left": 0
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {
+     "F86": {
+      "lines": [
+       1,
+       1
+      ],
+      "path": "archive/d1a25c9a18.txt",
+      "sha256": "7787b046c0ce90851683218c31f4425413433166cde3120bb53c48590370065e"
+     }
+    },
+    "tool_ms": 0.061
+   },
+   {
+    "action": "stop",
+    "actor": "local",
+    "args": {
+     "reason": "uncertain"
+    },
+    "before": {
+     "documents": 1,
+     "runs": 3
+    },
+    "number": 4,
+    "observation": {
+     "remaining": {
+      "documents": 1,
+      "runs": 3
+     },
+     "stopped": true,
+     "turns_left": 0
+    },
+    "request": null,
+    "request_usd": null,
+    "sources": {},
+    "tool_ms": 0.015
+   }
+  ],
+  "goal": "release",
+  "initial": {
+   "goal": "release",
+   "next_tool": "identify"
+  },
+  "io": [
+   [
+    "document",
+    "M31"
+   ],
+   [
+    "document",
+    "F86"
+   ]
+  ],
+  "measured": {},
+  "model_input": {
+   "goal": "release",
+   "next_tool": "identify"
+  },
+  "opened": [
+   "M31",
+   "F86"
+  ],
+  "question": null,
+  "remaining": {
+   "documents": 1,
+   "runs": 3
+  },
+  "revision": "B39.1",
+  "scope": "release",
+  "stopped": true
+ },
+ "share_goal": false,
+ "share_notes": true,
+ "usage": {
+  "cache_hit": 128,
+  "cache_miss": 217,
+  "completion_tokens": 37,
+  "estimated_usd": 0.000110268,
+  "failure": null,
+  "known_usd": 0.000110268,
+  "limits": {
+   "max_calls": 7,
+   "max_tokens": 360,
+   "rates": [
+    0.006,
+    0.3,
+    1.2
+   ],
+   "session_limit": 0.088,
+   "thinking": "disabled",
+   "usd_limit": 0.007
+  },
+  "model": "deepseek-flash",
+  "ms": 576.43,
+  "phase": "identify",
+  "policy": "adaptive",
+  "prompt_tokens": 345,
+  "reasoning_tokens": 0,
+  "requests": 1,
+  "session_known_usd": 0.009857988,
+  "session_unpriced": false,
+  "steps": [
+   {
+    "cache_hit": 128,
+    "cache_miss": 217,
+    "completion_tokens": 37,
+    "finish_reason": "tool_calls",
+    "known_usd": 0.000110268,
+    "ms": 572.53,
+    "prompt_tokens": 345,
+    "reasoning_tokens": 0,
+    "request": 1,
+    "stage": "identify",
+    "tools": 1
+   }
+  ],
+  "temperature": 0.0,
+  "unknown_requests": 0,
+  "usage_complete": true
+ }
+}
